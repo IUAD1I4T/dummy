@@ -1,0 +1,62 @@
+name: ModuleQualityGate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  fmt:
+    name: Run terraform builtin linter
+    runs-on: ${{ github.repository }}
+    container: harbor.avalaunch.aval/infra-resources/pre-commit-terraform:383b8544845d76f7fdccbb97c09cd41c9fd32e06f0816cef9a33d0edb0cc0a17
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v2
+      - name: fmt
+        run: terraform fmt .
+
+  lint:
+    name: Run terraform tflint
+    needs: fmt
+    runs-on: ${{ github.repository }}
+    container: harbor.avalaunch.aval/infra-resources/pre-commit-terraform:383b8544845d76f7fdccbb97c09cd41c9fd32e06f0816cef9a33d0edb0cc0a17
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v2
+      - name: lint_init
+        run: tflint --init -c .github/linters/.tflint.hcl
+      - name: lint
+        run: tflint -c .github/linters/.tflint.hcl .
+
+
+  required_files:
+    name: Check required files
+    runs-on: ${{ github.repository }}
+    container: harbor.avalaunch.aval/infra-resources/pre-commit-terraform:383b8544845d76f7fdccbb97c09cd41c9fd32e06f0816cef9a33d0edb0cc0a17
+    needs: fmt
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v2
+      - name: README
+        run: |
+          [ -f "README.md" ] && echo "README.md exists" || exit 1
+      - name: CHANGELOG.md
+        run: |
+          [ -f "CHANGELOG.md" ] && echo "CHANGELOG.md exists" || exit 1
+      - name: EXAMPLES
+        run: |
+          [ -d "./examples" ] && echo "./examples/ exists" || exit 1
+
+  checkov:
+    name: Run checkov
+    needs: fmt
+    runs-on: ${{ github.repository }}
+    continue-on-error: true
+    container: harbor.avalaunch.aval/infra-resources/pre-commit-terraform:383b8544845d76f7fdccbb97c09cd41c9fd32e06f0816cef9a33d0edb0cc0a17
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v2
+      - name: Checkov
+        run: checkov -d .
+        shell: bash

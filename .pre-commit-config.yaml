@@ -1,0 +1,22 @@
+repos:
+- repo: https://github.com/antonbabenko/pre-commit-terraform
+  rev: v1.74.1
+  hooks:
+  - id: terraform_fmt
+    args:
+    - --args=-write=true
+  - id: terraform_docs
+    args:
+      - --hook-config=--path-to-file=README.md
+      - --hook-config=--add-to-existing-file=true
+      - --hook-config=--create-file-if-not-exist=true
+      - --hook-config=--output-mode=inject
+  - id: terraform_validate
+  - id: terraform_tflint
+    args:
+      - --args=--init
+      - --args=-c __GIT_WORKING_DIR__.github/linters/.tflint.hcl
+  - id: terraform_tflint
+    args:
+      - --args=-c __GIT_WORKING_DIR__.github/linters/.tflint.hcl
+  - id: terraform_checkov
