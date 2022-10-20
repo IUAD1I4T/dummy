@@ -6,6 +6,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.0.0] - 2022-09-01
+## [0.0.1] - 2022-10-20
 ### Added
-- Initial version of module
+- Initial version of module with Vault part

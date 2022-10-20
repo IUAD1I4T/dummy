@@ -1,0 +1,30 @@
+data "vault_policy_document" "this" {
+  ## Access to common domain secrets
+  rule {
+    path         = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/common/*"
+    capabilities = ["read"]
+  }
+  ## Access to personal service secrets
+  rule {
+    path         = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${var.service_name}/*"
+    capabilities = ["read"]
+  }
+  ## Access to postgres secrets. Must be removed after db.avalaunch.aval decommission.
+  rule {
+    path         = "secret/db/${var.environment}/${var.service_name}/*"
+    capabilities = ["read"]
+  }
+
+  ## Acess to minio secrets. Must be removed after minio.avalaunch.aval decommission.
+  rule {
+    path         = "secret/minio/${var.environment}/${var.service_name}"
+    capabilities = ["read"]
+  }
+
+  ## Acess to minio secrets(keystores). 
+  rule {
+    path         = "secret/kafka/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+    capabilities = ["read"]
+  }
+
+}
