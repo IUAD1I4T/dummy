@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.2] - 2022-10-24
+### Added
+- `Active Directory` bot-user creation.
+- `Active Directory` bot-user creadentials sotred in `Vault` 
+
+### Removed
+- "keep" `Vault` secret
+
 ## [0.0.1] - 2022-10-20
 ### Added
-- Initial version of module with Vault part
+- Initial version of module with `Vault` part
