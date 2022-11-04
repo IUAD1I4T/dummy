@@ -10,7 +10,44 @@ inputs = {
   vault_url           = "https://vault.dev.avalaunch.aval"
 
   environment         = "dev"
-  service_name        = "example-service"
+  service_name        = "example"
   tech_domain_name    = "example-domain"
+
+  ## Kafka brokers list
+  kafka_brokers_list = ["b-1.avalaunch-dev-eu-ce.nm26ce.c6.kafka.eu-central-1.amazonaws.com:9094"]
+
+  ## LDAP credentials
+  bind_user = "user"
+  bind_password = "password"
+
+  kafka_topics = { 
+      ## Topic name
+      example-topic = {
+          ## Common/services/principal names defined in certificate with write acess to topic
+          producers = ["example-dev"] 
+          ## Common/services/principal names defined in certificate with read acess to topic
+          ## Format <service-name>-service-<environment
+          config = {
+              "retention.ms"              = "604800000"
+              "cleanup.policy"            = "delete"
+              "segment.bytes"             = "1073741824"
+              "segment.ms"                = "604800000"
+              "min.cleanable.dirty.ratio" = "0.5"
+          }
+          consumers = ["example-1-dev", "example-2-dev"] 
+      }
+      ## Topic name
+      example-topic-1 = {
+          ## Non default replication_facttor value
+          replication_factor = 1
+          ## Some custom topic configuration
+          config = {
+              "compression.type" = "producer"
+          }
+          ## Common/services/principal names defined in certificate with write acess to topic
+          producers = ["example-3-dev"]
+          ## Common/services/principal names defined in certificate with read acess to topic
+          consumers = ["example-2-dev"]
+      }
   
 }

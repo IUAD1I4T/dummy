@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.3] - 2022-11-07
+### Added
+- `Kafka` certificate
+- `Kafka` topics and access to them
+
 ## [0.0.2] - 2022-10-24
 ### Added
 - `Active Directory` bot-user creation.

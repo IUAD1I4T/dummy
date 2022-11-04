@@ -1,0 +1,65 @@
+module "kafka_certificate" {
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.0.0"
+
+  ## Service or user name.
+  common_name = "${var.service_name}-${var.environment}"
+
+  #checkov:skip=CKV_SECRET_6:It is not a secret.
+  vault_secret_path = "secret/kafka/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+}
+
+module "kafka_topic" {
+  source   = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git?ref=v1.0.0"
+  for_each = var.kafka_topics
+
+  ## Topic name
+  name = each.key
+  ## Topic replication factor.
+  replication_factor = each.value.replication_factor
+
+  ## Topic partitions count.
+  partitions_count = each.value.partitions_count
+
+  ## Topic configuration.
+  config = each.value.config
+
+  producers = each.value.producers
+  consumers = each.value.consumers
+}
+
+## Default ACLs 
+resource "kafka_acl" "cluster_describe" {
+  resource_name       = "kafka-cluster"
+  resource_type       = "Cluster"
+  acl_principal       = "User:CN=${var.service_name}-${var.environment}"
+  acl_host            = "*"
+  acl_operation       = "Describe"
+  acl_permission_type = "Allow"
+}
+
+resource "kafka_acl" "cluster_idempotent_write" {
+  resource_name       = "kafka-cluster"
+  resource_type       = "Cluster"
+  acl_principal       = "User:CN=${var.service_name}-${var.environment}"
+  acl_host            = "*"
+  acl_operation       = "IdempotentWrite"
+  acl_permission_type = "Allow"
+}
+
+resource "kafka_acl" "group_read" {
+  resource_name       = "${var.service_name}-${var.environment}"
+  resource_type       = "Group"
+  acl_principal       = "User:CN=${var.service_name}-${var.environment}"
+  acl_host            = "*"
+  acl_operation       = "Read"
+  acl_permission_type = "Allow"
+}
+
+resource "kafka_acl" "group_describe" {
+  resource_name       = "${var.service_name}-${var.environment}"
+  resource_type       = "Group"
+  acl_principal       = "User:CN=${var.service_name}-${var.environment}"
+  acl_host            = "*"
+  acl_operation       = "Describe"
+  acl_permission_type = "Allow"
+}
