@@ -12,9 +12,3 @@ resource "vault_policy" "this" {
   name   = "app-${var.environment}-${var.tech_domain_name}-${var.service_name}"
   policy = data.vault_policy_document.this.hcl
 }
-
-resource "vault_generic_secret" "springboot_security_secret" {
-  path                = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${var.service_name}/keep"
-  delete_all_versions = true
-  data_json           = local.template_dummy_vault_secret
-}
