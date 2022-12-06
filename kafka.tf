@@ -6,7 +6,7 @@ module "kafka_certificate" {
   common_name = "${var.service_name}-${var.environment}"
 
   #checkov:skip=CKV_SECRET_6:It is not a secret.
-  vault_secret_path = "secret/kafka/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+  vault_secret_path = "secret/msk/${var.environment}/${var.tech_domain_name}/${var.service_name}"
 }
 
 module "kafka_topic" {

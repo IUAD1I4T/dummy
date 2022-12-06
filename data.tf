@@ -9,6 +9,7 @@ data "vault_policy_document" "this" {
     path         = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${var.service_name}/*"
     capabilities = ["read"]
   }
+
   ## Access to postgres secrets. Must be removed after db.avalaunch.aval decommission.
   rule {
     path         = "secret/db/${var.environment}/${var.service_name}/*"
@@ -21,9 +22,15 @@ data "vault_policy_document" "this" {
     capabilities = ["read"]
   }
 
-  ## Acess to minio secrets(keystores). 
+  ## Acess to old kafka secrets(keystores). Must be removed after full migration from old service provisioner.
   rule {
     path         = "secret/kafka/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+    capabilities = ["read"]
+  }
+
+  ## Acess to new kafka secrets(keystores). 
+  rule {
+    path         = "secret/msk/${var.environment}/${var.tech_domain_name}/${var.service_name}"
     capabilities = ["read"]
   }
 
