@@ -1,4 +1,5 @@
 module "kafka_certificate" {
+  count  = var.kafka_create_certificate ? 1 : 0
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.0.0"
 
   ## Service or user name.
