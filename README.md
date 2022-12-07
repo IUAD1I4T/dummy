@@ -40,8 +40,11 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|------|
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [vault_policy_document.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/policy_document) | data source |
@@ -53,10 +56,11 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_bind_password"></a> [bind\_password](#input\_bind\_password) | User password | `string` | n/a | yes |
 | <a name="input_bind_user"></a> [bind\_user](#input\_bind\_user) | LDAP user which can create bots | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
-| <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(any)` | n/a | yes |
+| <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string))<br>    consumers = optional(list(string))<br>  }))</pre> | n/a | yes |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
+| <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
 | <a name="input_tech_domain_name"></a> [tech\_domain\_name](#input\_tech\_domain\_name) | Technical domain name | `string` | n/a | yes |
 | <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-common/login"` | no |
@@ -65,6 +69,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_vault_role_name"></a> [vault\_role\_name](#input\_vault\_role\_name) | Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
 | <a name="input_vault_skip_tls_verify"></a> [vault\_skip\_tls\_verify](#input\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
 | <a name="input_vault_url"></a> [vault\_url](#input\_vault\_url) | Vault URL e.g. - https://vault.dev.avalaunch.aval | `string` | n/a | yes |
+| <a name="input_write_topics"></a> [write\_topics](#input\_write\_topics) | {Temporary} List of topics where created certificate has write access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 
 ## Outputs
 
