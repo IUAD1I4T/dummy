@@ -6,12 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.0.5] - 2022-11-07
+## [1.0.0] - 2022-12-06
+### Added
+- Ability to provide access to kafka topics created by old provisioner
+
+## [0.0.5] - 2022-12-06
 ### Changed
 - Base path where kafka certificates stored
 
-
-## [0.0.4] - 2022-11-07
+## [0.0.4] - 2022-12-06
 ### Added
 - Switch to kafka certificate creation
 

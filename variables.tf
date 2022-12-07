@@ -74,7 +74,7 @@ variable "bind_password" {
 ###################### Kafka ################################
 variable "kafka_brokers_list" {
   description = "Name of MSK cluster which service will use"
-  type        = list(any)
+  type        = list(string)
 }
 
 variable "kafka_create_certificate" {
@@ -94,5 +94,17 @@ variable "kafka_topics" {
     producers = optional(list(string))
     consumers = optional(list(string))
   }))
+}
+
+variable "write_topics" {
+  description = "{Temporary} List of topics where created certificate has write access. Must be deleted after deprication old provisioning"
+  type        = list(string)
+  default     = []
+}
+
+variable "read_topics" {
+  description = "{Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning"
+  type        = list(string)
+  default     = []
 }
 #############################################################
