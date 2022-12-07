@@ -77,6 +77,12 @@ variable "kafka_brokers_list" {
   type        = list(any)
 }
 
+variable "kafka_create_certificate" {
+  description = "Switch for kafka certificate creation"
+  type        = bool
+  default     = false
+}
+
 variable "kafka_topics" {
   description = "Topics definitions, include acls management"
   type = map(object({

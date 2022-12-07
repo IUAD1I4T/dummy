@@ -20,6 +20,8 @@ inputs = {
   bind_user = "user"
   bind_password = "password"
 
+  kafka_create_certificate = true
+
   kafka_topics = { 
       ## Topic name
       example-topic = {
