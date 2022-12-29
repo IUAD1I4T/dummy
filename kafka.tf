@@ -1,6 +1,6 @@
 module "kafka_certificate" {
   count  = var.kafka_create_certificate ? 1 : 0
-  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.0.0"
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.1.0"
 
   ## Service or user name.
   common_name = local.common_name
@@ -30,6 +30,7 @@ module "kafka_topic" {
 
 ## Default ACLs 
 resource "kafka_acl" "cluster_describe" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -39,6 +40,7 @@ resource "kafka_acl" "cluster_describe" {
 }
 
 resource "kafka_acl" "cluster_idempotent_write" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -48,6 +50,7 @@ resource "kafka_acl" "cluster_idempotent_write" {
 }
 
 resource "kafka_acl" "group_read" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = local.common_name
   resource_type       = "Group"
   acl_principal       = "User:CN=${local.common_name}"
@@ -57,6 +60,7 @@ resource "kafka_acl" "group_read" {
 }
 
 resource "kafka_acl" "group_describe" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = local.common_name
   resource_type       = "Group"
   acl_principal       = "User:CN=${local.common_name}"
