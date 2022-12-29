@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2022-12-06
+### Changed
+- Bump version of kafka-certificate tf module.
+- Creating of kafka acls is conditional now.
+
 ## [1.0.0] - 2022-12-06
 ### Added
 - Ability to provide access to kafka topics created by old provisioner
