@@ -28,6 +28,12 @@ data "vault_policy_document" "this" {
     capabilities = ["read"]
   }
 
+  ## Acess to old kafka secrets(keystores). Must be removed after full migration from old service provisioner.
+  rule {
+    path         = "secret/kafka/${var.environment}/${var.service_name}"
+    capabilities = ["read"]
+  }
+
   ## Acess to new kafka secrets(keystores). 
   rule {
     path         = "secret/msk/${var.environment}/${var.tech_domain_name}/${var.service_name}"
