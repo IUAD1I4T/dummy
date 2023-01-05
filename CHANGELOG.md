@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.1] - 2023-01-05
+### Added
+- Compatibility with old provisioner for `Vault` policy and role
+
 ## [1.1.0] - 2022-12-06
 ### Changed
 - Bump version of kafka-certificate tf module.
