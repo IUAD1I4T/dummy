@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2023-02-28
+### Added
+-  default values for var.kafka_topics
+
 ## [1.1.3] - 2023-02-17
 ### Fixed
 - Added group write access resource
