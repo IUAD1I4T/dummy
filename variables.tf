@@ -91,8 +91,8 @@ variable "kafka_topics" {
 
     config = optional(map(any))
 
-    producers = optional(list(string))
-    consumers = optional(list(string))
+    producers = optional(list(string), [])
+    consumers = optional(list(string), [])
   }))
 }
 
