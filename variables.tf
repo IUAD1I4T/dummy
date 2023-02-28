@@ -89,10 +89,10 @@ variable "kafka_topics" {
     replication_factor = optional(string, "2")
     partitions_count   = optional(string, "6")
 
-    config = optional(map(any))
+    config = optional(map(any), {})
 
-    producers = optional(list(string))
-    consumers = optional(list(string))
+    producers = optional(list(string), [])
+    consumers = optional(list(string), [])
   }))
 }
 
