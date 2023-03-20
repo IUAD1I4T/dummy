@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.4] - 2023-03-20
+### Fixed
+- Added infra and data namespaces to SA vault role boudning
+
 ## [1.1.3] - 2023-02-17
 ### Fixed
 - Added group write access resource
