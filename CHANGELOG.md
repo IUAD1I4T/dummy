@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 -  default values for var.kafka_topics
 
-## [1.1.4] - 2023-03-20
+## [1.1.6] - 2023-03-20
 ### Fixed
 - Added infra and data namespaces to SA vault role boudning
 
