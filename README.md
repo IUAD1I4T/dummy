@@ -23,7 +23,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
-| <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
+| <a name="provider_vault"></a> [vault](#provider\_vault) | 3.8.0 |
 
 ## Modules
 
@@ -39,6 +39,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.group_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.group_read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.kafka_stream](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
@@ -52,9 +54,9 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|-------------|------|---------|:--------:|
 | <a name="input_bind_password"></a> [bind\_password](#input\_bind\_password) | User password | `string` | n/a | yes |
 | <a name="input_bind_user"></a> [bind\_user](#input\_bind\_user) | LDAP user which can create bots | `string` | n/a | yes |
+| <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
-| <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |

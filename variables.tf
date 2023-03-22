@@ -77,12 +77,6 @@ variable "kafka_brokers_list" {
   type        = list(string)
 }
 
-variable "kafka_create_certificate" {
-  description = "Switch for kafka certificate creation"
-  type        = bool
-  default     = false
-}
-
 variable "kafka_stream_enabled" {
   description = "Enable kafka stream permissions for the service"
   type        = bool
@@ -100,6 +94,12 @@ variable "kafka_topics" {
     producers = optional(list(string), [])
     consumers = optional(list(string), [])
   }))
+}
+
+variable "consumer_groups" {
+  description = "List of consumer groups to create"
+  type        = list(string)
+  default     = []
 }
 
 variable "write_topics" {

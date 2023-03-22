@@ -1,5 +1,4 @@
 module "kafka_certificate" {
-  count  = var.kafka_create_certificate ? 1 : 0
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.1.0"
 
   ## Service or user name.
@@ -24,13 +23,12 @@ module "kafka_topic" {
   ## Topic configuration.
   config = each.value.config
 
-  producers       = each.value.producers
-  consumers       = each.value.consumers
-  consumer_groups = each.value.consumer_groups
+  producers = each.value.producers
+  consumers = each.value.consumers
 }
 
 resource "kafka_acl" "kafka_stream" {
-  count                        = var.kafka_create_certificate && var.kafka_stream_enabled ? 1 : 0
+  count                        = var.kafka_stream_enabled ? 1 : 0
   resource_type                = "Topic"
   resource_name                = "${local.common_name}-"
   resource_pattern_type_filter = "Prefixed"
@@ -42,7 +40,6 @@ resource "kafka_acl" "kafka_stream" {
 
 ## Default ACLs 
 resource "kafka_acl" "cluster_describe" {
-  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -52,11 +49,32 @@ resource "kafka_acl" "cluster_describe" {
 }
 
 resource "kafka_acl" "cluster_idempotent_write" {
-  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
   acl_host            = "*"
   acl_operation       = "IdempotentWrite"
+  acl_permission_type = "Allow"
+}
+
+resource "kafka_acl" "group_read" {
+  for_each = var.consumer_groups
+
+  resource_name       = each.value
+  resource_type       = "Group"
+  acl_principal       = "User:CN=${local.common_name}"
+  acl_host            = "*"
+  acl_operation       = "Read"
+  acl_permission_type = "Allow"
+}
+
+resource "kafka_acl" "group_describe" {
+  for_each = var.consumer_groups
+
+  resource_name       = each.value
+  resource_type       = "Group"
+  acl_principal       = "User:CN=${local.common_name}"
+  acl_host            = "*"
+  acl_operation       = "Describe"
   acl_permission_type = "Allow"
 }
