@@ -58,7 +58,7 @@ resource "kafka_acl" "cluster_idempotent_write" {
 }
 
 resource "kafka_acl" "group_read" {
-  for_each = var.consumer_groups
+  for_each = toset(var.consumer_groups)
 
   resource_name       = each.value
   resource_type       = "Group"
@@ -69,7 +69,7 @@ resource "kafka_acl" "group_read" {
 }
 
 resource "kafka_acl" "group_describe" {
-  for_each = var.consumer_groups
+  for_each = toset(var.consumer_groups)
 
   resource_name       = each.value
   resource_type       = "Group"
