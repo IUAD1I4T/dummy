@@ -16,7 +16,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
-| <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
 
 ## Providers
@@ -32,7 +31,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|--------|---------|
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
-| <a name="module_ldap_user"></a> [ldap\_user](#module\_ldap\_user) | git::https://code.rbi.tech/raiffeisen/ua-tf-ldap-user.git | v1.1.0 |
 
 ## Resources
 
@@ -43,7 +41,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
-| [kafka_acl.group_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kafka_acl.kafka_stream](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
@@ -56,10 +54,11 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|-------------|------|---------|:--------:|
 | <a name="input_bind_password"></a> [bind\_password](#input\_bind\_password) | User password | `string` | n/a | yes |
 | <a name="input_bind_user"></a> [bind\_user](#input\_bind\_user) | LDAP user which can create bots | `string` | n/a | yes |
+| <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
-| <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
-| <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string))<br>    consumers = optional(list(string))<br>  }))</pre> | n/a | yes |
+| <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
+| <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |

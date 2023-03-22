@@ -1,5 +1,4 @@
 module "kafka_certificate" {
-  count  = var.kafka_create_certificate ? 1 : 0
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.1.0"
 
   ## Service or user name.
@@ -28,9 +27,19 @@ module "kafka_topic" {
   consumers = each.value.consumers
 }
 
+resource "kafka_acl" "kafka_stream" {
+  count                        = var.kafka_stream_enabled ? 1 : 0
+  resource_type                = "Topic"
+  resource_name                = "${local.common_name}-"
+  resource_pattern_type_filter = "Prefixed"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "All"
+  acl_permission_type          = "Allow"
+}
+
 ## Default ACLs 
 resource "kafka_acl" "cluster_describe" {
-  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -40,7 +49,6 @@ resource "kafka_acl" "cluster_describe" {
 }
 
 resource "kafka_acl" "cluster_idempotent_write" {
-  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -50,8 +58,9 @@ resource "kafka_acl" "cluster_idempotent_write" {
 }
 
 resource "kafka_acl" "group_read" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
+  for_each = var.consumer_groups
+
+  resource_name       = each.value
   resource_type       = "Group"
   acl_principal       = "User:CN=${local.common_name}"
   acl_host            = "*"
@@ -60,21 +69,12 @@ resource "kafka_acl" "group_read" {
 }
 
 resource "kafka_acl" "group_describe" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
+  for_each = var.consumer_groups
+
+  resource_name       = each.value
   resource_type       = "Group"
   acl_principal       = "User:CN=${local.common_name}"
   acl_host            = "*"
   acl_operation       = "Describe"
-  acl_permission_type = "Allow"
-}
-
-resource "kafka_acl" "group_write" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
-  resource_type       = "Group"
-  acl_principal       = "User:CN=${local.common_name}"
-  acl_host            = "*"
-  acl_operation       = "Write"
   acl_permission_type = "Allow"
 }
