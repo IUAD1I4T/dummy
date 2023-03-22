@@ -24,8 +24,20 @@ module "kafka_topic" {
   ## Topic configuration.
   config = each.value.config
 
-  producers = each.value.producers
-  consumers = each.value.consumers
+  producers       = each.value.producers
+  consumers       = each.value.consumers
+  consumer_groups = each.value.consumer_groups
+}
+
+resource "kafka_acl" "kafka_stream" {
+  count                        = var.kafka_create_certificate && var.kafka_stream_enabled ? 1 : 0
+  resource_type                = "Topic"
+  resource_name                = "${local.common_name}-"
+  resource_pattern_type_filter = "Prefixed"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "All"
+  acl_permission_type          = "Allow"
 }
 
 ## Default ACLs 
@@ -46,35 +58,5 @@ resource "kafka_acl" "cluster_idempotent_write" {
   acl_principal       = "User:CN=${local.common_name}"
   acl_host            = "*"
   acl_operation       = "IdempotentWrite"
-  acl_permission_type = "Allow"
-}
-
-resource "kafka_acl" "group_read" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
-  resource_type       = "Group"
-  acl_principal       = "User:CN=${local.common_name}"
-  acl_host            = "*"
-  acl_operation       = "Read"
-  acl_permission_type = "Allow"
-}
-
-resource "kafka_acl" "group_describe" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
-  resource_type       = "Group"
-  acl_principal       = "User:CN=${local.common_name}"
-  acl_host            = "*"
-  acl_operation       = "Describe"
-  acl_permission_type = "Allow"
-}
-
-resource "kafka_acl" "group_write" {
-  count               = var.kafka_create_certificate ? 1 : 0
-  resource_name       = local.common_name
-  resource_type       = "Group"
-  acl_principal       = "User:CN=${local.common_name}"
-  acl_host            = "*"
-  acl_operation       = "Write"
   acl_permission_type = "Allow"
 }

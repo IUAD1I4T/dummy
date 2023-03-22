@@ -83,6 +83,12 @@ variable "kafka_create_certificate" {
   default     = false
 }
 
+variable "kafka_stream_enabled" {
+  description = "Enable kafka stream permissions for the service"
+  type        = bool
+  default     = false
+}
+
 variable "kafka_topics" {
   description = "Topics definitions, include acls management"
   type = map(object({
