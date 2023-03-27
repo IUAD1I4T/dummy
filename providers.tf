@@ -39,14 +39,14 @@ provider "kafka" {
   tls_enabled       = true
 }
 
-# provider "ldap" {
-#   # It is strongly recommended to configure this provider through the
-#   # environment variables, so that each user can have
-#   # separate credentials set in the environment.
-#   #
-#   ### LDAP_BIND_USER - LDAP username
-#   ### LDAP_BIND_PASSWORD - LDAP password
-#   url           = var.ldap_url
-#   bind_user     = var.bind_user
-#   bind_password = var.bind_password
-# }
+provider "ldap" {
+  # It is strongly recommended to configure this provider through the
+  # environment variables, so that each user can have
+  # separate credentials set in the environment.
+  #
+  ### LDAP_BIND_USER - LDAP username
+  ### LDAP_BIND_PASSWORD - LDAP password
+  url           = var.ldap_url
+  bind_user     = var.bind_user
+  bind_password = var.bind_password
+}
