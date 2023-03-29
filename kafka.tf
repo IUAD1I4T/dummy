@@ -1,11 +1,12 @@
 module "kafka_certificate" {
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.1.0"
+  count  = var.kafka_create_certificate ? 1 : 0
 
   ## Service or user name.
   common_name = local.common_name
 
   #checkov:skip=CKV_SECRET_6:It is not a secret.
-  vault_secret_path = "secret/msk/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+  vault_secret_path = "secret/msk/${var.environment}/${local.tech_domain_name}/${var.service_name}"
 }
 
 module "kafka_topic" {
@@ -28,7 +29,7 @@ module "kafka_topic" {
 }
 
 resource "kafka_acl" "kafka_stream" {
-  count                        = var.kafka_stream_enabled ? 1 : 0
+  count                        = var.kafka_create_certificate && var.kafka_stream_enabled ? 1 : 0
   resource_type                = "Topic"
   resource_name                = "${local.common_name}-"
   resource_pattern_type_filter = "Prefixed"
@@ -40,6 +41,7 @@ resource "kafka_acl" "kafka_stream" {
 
 ## Default ACLs 
 resource "kafka_acl" "cluster_describe" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"
@@ -49,6 +51,7 @@ resource "kafka_acl" "cluster_describe" {
 }
 
 resource "kafka_acl" "cluster_idempotent_write" {
+  count               = var.kafka_create_certificate ? 1 : 0
   resource_name       = "kafka-cluster"
   resource_type       = "Cluster"
   acl_principal       = "User:CN=${local.common_name}"

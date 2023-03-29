@@ -6,10 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.7] - 2023-03-29
+### Added
+- external service functionality
+- revert `kafka_create_certificate` deletion
+
 ## [1.1.6] - 2023-03-22
 ### Added
 - consumer groups
-### Removedd
+### Removed
 - default consumer groups
 
 ## [1.1.5] - 2023-03-01

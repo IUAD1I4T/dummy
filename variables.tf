@@ -14,6 +14,12 @@ variable "tech_domain_name" {
   description = "Technical domain name"
   type        = string
 }
+
+variable "external_service" {
+  description = "Is service outside of AVALaunch"
+  type        = bool
+  default     = false
+}
 #############################################################
 
 ###################### Vault ################################
@@ -75,6 +81,12 @@ variable "bind_password" {
 variable "kafka_brokers_list" {
   description = "Name of MSK cluster which service will use"
   type        = list(string)
+}
+
+variable "kafka_create_certificate" {
+  description = "Switch for kafka certificate creation"
+  type        = bool
+  default     = false
 }
 
 variable "kafka_stream_enabled" {
