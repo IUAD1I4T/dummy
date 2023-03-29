@@ -1,12 +1,12 @@
 data "vault_policy_document" "this" {
   ## Access to common domain secrets
   rule {
-    path         = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/common/*"
+    path         = "secret/service-internal-secrets/${var.environment}/${local.tech_domain_name}/common/*"
     capabilities = ["read"]
   }
   ## Access to personal service secrets
   rule {
-    path         = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${var.service_name}/*"
+    path         = "secret/service-internal-secrets/${var.environment}/${local.tech_domain_name}/${var.service_name}/*"
     capabilities = ["read"]
   }
 
@@ -24,7 +24,7 @@ data "vault_policy_document" "this" {
 
   ## Acess to old kafka secrets(keystores). Must be removed after full migration from old service provisioner.
   rule {
-    path         = "secret/kafka/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+    path         = "secret/kafka/${var.environment}/${local.tech_domain_name}/${var.service_name}"
     capabilities = ["read"]
   }
 
@@ -36,8 +36,7 @@ data "vault_policy_document" "this" {
 
   ## Acess to new kafka secrets(keystores). 
   rule {
-    path         = "secret/msk/${var.environment}/${var.tech_domain_name}/${var.service_name}"
+    path         = "secret/msk/${var.environment}/${local.tech_domain_name}/${var.service_name}"
     capabilities = ["read"]
   }
-
 }
