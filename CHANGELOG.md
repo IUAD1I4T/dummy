@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2023-02-05
+### Changed
+* Provider configuration from vault secrets
+
 ## [1.1.7] - 2023-03-29
 ### Added
 - external service functionality

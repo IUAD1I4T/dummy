@@ -57,6 +57,35 @@ variable "vault_kubernetes_backend_path" {
   type        = string
   default     = "kubernetes/"
 }
+
+variable "common_vault_url" {
+  description = "Common Vault URL e.g. - https://vault.common.avalaunch.aval"
+  type        = string
+}
+
+variable "common_vault_role_name" {
+  description = "Common Vault role name which will used for auth"
+  type        = string
+  default     = "domain-provisioning-gh-runner"
+}
+
+variable "common_vault_auth_login_path" {
+  description = "Common Vault auth backend path"
+  type        = string
+  default     = "auth/kubernetes/login"
+}
+
+variable "common_vault_jwt_path" {
+  description = "Path where file with jwt token stored"
+  type        = string
+  default     = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+}
+
+variable "common_vault_skip_tls_verify" {
+  description = "Skip tls verify"
+  type        = bool
+  default     = false
+}
 #############################################################
 
 ###################### LDAP #################################
@@ -64,16 +93,6 @@ variable "ldap_url" {
   description = "Environment"
   type        = string
   default     = "ldaps://aws-ldaps.its.rbua:636"
-}
-
-variable "bind_user" {
-  description = "LDAP user which can create bots"
-  type        = string
-}
-
-variable "bind_password" {
-  description = "User password"
-  type        = string
 }
 #############################################################
 
