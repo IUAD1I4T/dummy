@@ -16,6 +16,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
+| <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
 
 ## Providers
@@ -24,6 +25,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_vault"></a> [vault](#provider\_vault) | 3.8.0 |
+| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | 3.8.0 |
 
 ## Modules
 
@@ -46,14 +48,19 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
+| [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
+| [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_policy_document.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/policy_document) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_bind_password"></a> [bind\_password](#input\_bind\_password) | User password | `string` | n/a | yes |
-| <a name="input_bind_user"></a> [bind\_user](#input\_bind\_user) | LDAP user which can create bots | `string` | n/a | yes |
+| <a name="input_common_vault_auth_login_path"></a> [common\_vault\_auth\_login\_path](#input\_common\_vault\_auth\_login\_path) | Common Vault auth backend path | `string` | `"auth/kubernetes/login"` | no |
+| <a name="input_common_vault_jwt_path"></a> [common\_vault\_jwt\_path](#input\_common\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
+| <a name="input_common_vault_role_name"></a> [common\_vault\_role\_name](#input\_common\_vault\_role\_name) | Common Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
+| <a name="input_common_vault_skip_tls_verify"></a> [common\_vault\_skip\_tls\_verify](#input\_common\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
+| <a name="input_common_vault_url"></a> [common\_vault\_url](#input\_common\_vault\_url) | Common Vault URL e.g. - https://vault.common.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |

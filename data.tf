@@ -40,3 +40,13 @@ data "vault_policy_document" "this" {
     capabilities = ["read"]
   }
 }
+
+data "vault_generic_secret" "kafka" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/${var.environment}/kafka"
+}
+
+data "vault_generic_secret" "ldap" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/global/ldap-bot"
+}
