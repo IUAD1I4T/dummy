@@ -15,7 +15,9 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 4.61.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
+| <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.13.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
 
@@ -23,7 +25,9 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Version |
 |------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 4.37.0 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
+| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | 2.19.0 |
 | <a name="provider_vault"></a> [vault](#provider\_vault) | 3.8.0 |
 | <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | 3.8.0 |
 
@@ -46,8 +50,12 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kafka_acl.kafka_stream](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
+| [kubernetes_manifest.action_runner_deployment](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
+| [kubernetes_manifest.action_runner_hpa](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
+| [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
+| [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_policy_document.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/policy_document) | data source |
@@ -62,8 +70,12 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_common_vault_skip_tls_verify"></a> [common\_vault\_skip\_tls\_verify](#input\_common\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
 | <a name="input_common_vault_url"></a> [common\_vault\_url](#input\_common\_vault\_url) | Common Vault URL e.g. - https://vault.common.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
+| <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
+| <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
+| <a name="input_github_runner"></a> [github\_runner](#input\_github\_runner) | n/a | <pre>object({<br><br>    minReplicas = optional(string, "0")<br>    maxReplicas = optional(string, "10")<br><br>    node_pool  = optional(string, "compute")<br>    toleration = optional(string, "compute")<br><br>    ## How long runner can be free(without jobs), before scaledown.<br>    scaleUpDuration = optional(string, "5m0s")<br><br>    dockerdContainerResources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "2")<br>        memory = optional(string, "3Gi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "4")<br>        memory = optional(string, "8Gi")<br>      }), {})<br><br>    }))<br><br>    resources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "100m")<br>        memory = optional(string, "512Mi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "500m")<br>        memory = optional(string, "1Gi")<br>      }), {})<br><br>    }))<br>  })</pre> | `{}` | no |
+| <a name="input_is_system_tests"></a> [is\_system\_tests](#input\_is\_system\_tests) | This service is system tests | `bool` | `false` | no |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |

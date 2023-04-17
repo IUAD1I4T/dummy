@@ -50,3 +50,11 @@ data "vault_generic_secret" "ldap" {
   provider = vault.common
   path     = "secret/domain-provisioning/global/ldap-bot"
 }
+
+data "aws_eks_cluster" "eks_cluster" {
+  name = var.eks_cluster_name
+}
+
+data "aws_eks_cluster_auth" "eks_cluster" {
+  name = var.eks_cluster_name
+}
