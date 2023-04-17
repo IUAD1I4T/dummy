@@ -77,17 +77,17 @@ resource "kubernetes_manifest" "action_runner_hpa" {
     "spec" = {
       "maxReplicas" = var.github_runner.maxReplicas
       "minReplicas" = var.github_runner.minReplicas
+      "metrics" = [
+        {
+          "repositoryNames" = [
+            "${var.github_organization}/${local.repository_name}",
+          ]
+          "type" = "TotalNumberOfQueuedAndInProgressWorkflowRuns"
+        },
+      ]
       "scaleTargetRef" = {
         "name" = local.repository_name
-      },
-      "scaleUpTriggers" : [
-        {
-          "duration" : var.github_runner.scaleUpDuration,
-          "githubEvent" : {
-            "workflowJob" : {}
-          }
-        }
-      ]
+      }
     }
   }
 }
