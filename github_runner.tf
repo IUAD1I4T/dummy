@@ -21,8 +21,7 @@ resource "kubernetes_manifest" "action_runner_deployment" {
         }
         "spec" = {
           "labels" = [
-            "${var.github_organization}/${local.repository_name}",
-            var.environment
+            "${var.github_organization}/${local.repository_name}-${var.environment}"
           ]
           "repository" = "${var.github_organization}/${local.repository_name}"
           "dockerdContainerResources" = {
