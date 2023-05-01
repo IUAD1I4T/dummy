@@ -1,0 +1,153 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  ## Application name must be unique for whole cluster, so because dev and ${environment} envs uses same k8s cluster - we need to specify environment suffix.
+  name: ${service_name}-${environment}  # NOTE! Add some suffixes(e.g. tech-domain name) to boot-admins coz argo application name must be unique.
+spec:
+  ## Project name in ArgoCD.
+  project: ${tech_domain}-${environment}
+  destination:
+    ## Your workload namespace name
+    namespace: ${tech_domain}-${environment}
+    server: "https://kubernetes.default.svc"  # Same for all ArgoApps
+  source:
+    repoURL: "https://nexus.avalaunch.aval/repository/helm-sre/"  # Repository where base chart located
+    ## Please, use latest version of helm chart, to get actual version go to https://code.rbi.tech/raiffeisen/ua-avalaunch-helm/blob/main/charts/base/Chart.yaml#L18
+    targetRevision: 1.0.18  # version of base helm chart
+    chart: base
+    helm:
+      ## Name of helm release, must be save with service-name from provisioning.
+      releaseName: ${service_name}
+      ## Image repository and tag.
+      parameters:
+        - name: deployment.image.repository
+          value: harbor.avalaunch.aval/raiffeisen/ua-${tech_domain}-${service_name}
+        - name: deployment.image.tag
+          value: 0.1.0-1a2b3c4d
+      # language=YAML
+      values: |
+        ## Credentials for access to old images
+        serviceAccount:
+          imagePullSecrets:
+            - name: docker-registry-default-secret
+        ## Labels configuration
+        appInfo:
+          ## Tech-domain label
+          domain: "${tech_domain}"
+          ## Environment label
+          environment: "${environment}"
+        ## Crossplane configuration section
+        aws:
+          ## AWS account id
+          accountId: "731824765966"  # 731824765966 - for dev/${environment}, 803318861901 - for prod
+        ## kind: Service configuration
+        service:
+          enabled: true
+          annotations:
+            "helm.sh/resource-policy": keep
+          serviceLabels:
+            tech-stack: springboot
+        ## kind: Deployment configuration
+        deployment:
+          enabled: true
+          annotations:
+            "helm.sh/resource-policy": keep  # Do not delete this annotation
+          podLabels:
+            logformat: json
+          replicaCount: 1
+          ### Please, specify actual resources consuming for your application, to see it visit to https://grafana.dev.avalaunch.aval/d/6581e46e4e5c7ba40a07646395ef7b23/kubernetes-compute-resources-pod?orgId=1&refresh=10s
+          ## Select your namespace and service.
+          resources:
+            limits:
+              cpu: 200m
+              memory: 1024Mi
+            requests:
+              cpu: 100m
+              memory: 512Mi
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 120
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          readinessProbe:
+            failureThreshold: 3
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+              scheme: HTTP
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 1
+          ## Application ports configuration. Do not change please without important reasons.
+          ports:
+            - name: http
+              port: 8080
+              protocol: TCP
+          ## Vault injector configuration. Examples - https://developer.hashicorp.com/vault/docs/platform/k8s/injector/examples
+          vaultAnnotations:
+            vault.hashicorp.com/agent-inject: "true"
+            vault.hashicorp.com/tls-skip-verify: "true"
+            ## We are using ConfigMaps for time economy
+            vault.hashicorp.com/agent-configmap: '${service_name}-vault'  ## Name of configMap from previous step
+            ## Do not inject sidecat, only init container.
+            vault.hashicorp.com/agent-pre-populate-only: 'true'
+          ### Environment variables.
+          env:
+            replace: me
+          ## Attach pods to "compute" node group. Please, keep this block unchanged
+          additionalAffinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: pool
+                    operator: In
+                    values:
+                    - compute
+        ## Service configuration
+        config:
+          enabled: true
+          ### Configuration exposed to container as environment variables.
+          envConfig:
+            replace: me
+        ingress:
+          enabled: false
+          ## Prefix which will be added to ingress name, needed in case of migration
+          # namePrefix: ""
+          # nameSuffix: ingress  # in most cases it is ingress or service
+          className: "nginx"
+          annotations:
+            # nginx.ingress.kubernetes.io/rewrite-target: /$2
+            "helm.sh/resource-policy": keep  # Do not delete this annotation
+          hosts:
+            - host: chart-example.local
+              paths:
+                - path: /
+                  pathType: ImplementationSpecific
+                  port: 8080
+        serviceMonitor:
+          enabled: false
+          interval: "60s"
+          scrapeTimeout: "30s"
+          scheme: "http"
+          targetPort: "http"  # Please use name of port from .Values.deployment.port[0].name instead of number(8080), numbers dont work
+          metricPath: "/actuator/prometheus"
+  ### Sync policy. About Argo sync policy - https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  syncPolicy: {}
+    # syncOptions:
+    #   - FailOnSharedResource=true
+    # automated:
+    #   prune: true
+    #   selfHeal: true
+  ### ignoreDifferences. Parameter affecting the operation of the downscaler. About ignoreDifferences - https://argo-cd.readthedocs.io/en/stable/user-guide/diffing/
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

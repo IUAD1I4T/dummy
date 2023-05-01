@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ${service_name}-vault
+  namespace: ${tech_domain}-${environment}
+data:
+  ## Name must be config-init.hcl!
+  config-init.hcl: |
+    # Comment out or delete below line if running as sidecar instead of initContainer
+    # exit_after_auth = true
+
+    # pid_file = "/home/vault/pidfile"
+
+    # auto_auth {
+    #     method "kubernetes" {
+    #         mount_path = "auth/kubernetes"
+    #         config = {
+    #             role = "app-${environment}-${tech_domain}-${service_name}"
+    #         }
+    #     }
+
+    #     sink "file" {
+    #         config = {
+    #             path = "/home/vault/.vault-token"
+    #         }
+    #     }
+    # }
+
+    # # Below are the examples of injecting standard platform Vault secrets into secret files
+    # # (refer to Vault secret paths standard for the platform http://dev.it.kv.aval/wiki/display/ITTRANSFORM/AVALaunch+Platform+Vault+permissions+approach)
+    # # Each output file might contain entries corresponding to different Vault secrets.
+
+    # # # Spring Boot properties templating example
+    # template {
+    # destination = "/vault/secrets/application-secret.yml"
+    # contents = <<EOT
+    # {{- with secret "secret/db/${environment}/${service_name}/${service_name}-${environment}" -}}
+    # spring:
+    #   # PG
+    #   datasource:
+    #     username: {{ .Data.username }}
+    #     password: {{ .Data.password }}
+    # {{ end -}}
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/actuator" }}
+    #   security:
+    #     user:
+    #       password: {{ .Data.password }}
+    # {{ end }}
+    # kafka:
+    #   internal:
+    #     ssl:
+    # {{- with secret "secret/kafka/${environment}/${service_name}" }}
+    #       key-password: {{ .Data.client_private_key_passphrase }}
+    #       keystore-password: {{ .Data.client_keystore_passphrase }}
+    # {{- end }}
+    #       keystore-location: file:/vault/secrets/kafka/client_keystore.jks
+    #       truststore-location: file:/vault/secrets/kafka/kafka_truststore.jks
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/kafkaTrustStore" }}
+    #       truststore-password: {{ .Data.keystorePwd }}
+    # {{- end }}
+    #   external:
+    #     ssl:
+    # {{- with secret "secret/kafka/${environment}/${service_name}" }}
+    #       key-password: {{ .Data.client_private_key_passphrase }}
+    #       keystore-password: {{ .Data.client_keystore_passphrase }}
+    # {{- end }}
+    #       keystore-location: file:/vault/secrets/kafka/client_keystore.jks
+    #       truststore-location: file:/vault/secrets/kafka/kafka_truststore.jks
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/kafkaTrustStore" }}
+    #       truststore-password: {{ .Data.keystorePwd }}
+    # {{ end }}
+
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/keystore" -}}
+    # truststore:
+    #   path: file:/vault/secrets/feign/kalina-card.jks
+    #   password: '{{ .Data.keystorePwd }}'
+    # {{ end -}}
+    # EOT
+    # }
+
+    # # # Example of binary data usage (stored as base-encoded in Vault)
+    # template {
+    # destination = "/vault/secrets/kafka/client_keystore.jks"
+    # contents = <<EOT
+    # {{- with secret "secret/kafka/${environment}/${service_name}" -}}
+    # {{ base64Decode .Data.client_keystore_jks }}
+    # {{- end -}}
+    # EOT
+    # }
+
+    # template {
+    # destination = "/vault/secrets/kafka/kafka_truststore.jks"
+    # contents = <<EOT
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/kafkaTrustStore" -}}
+    # {{ base64Decode .Data.keystoreData }}
+    # {{- end -}}
+    # EOT
+    # }
+
+    # template {
+    # destination = "/vault/secrets/feign/kalina-card.jks"
+    # contents = <<EOT
+    # {{- with secret "secret/service-internal-secrets/${environment}/${tech_domain}/common/keystore" -}}
+    # {{ base64Decode .Data.keystoreData }}
+    # {{- end -}}
+    # EOT
+    # }
