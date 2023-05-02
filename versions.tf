@@ -22,7 +22,7 @@ terraform {
       version = "0.5.1"
     }
     github = {
-      source = "integrations/github"
+      source  = "integrations/github"
       version = "5.23.0"
     }
   }

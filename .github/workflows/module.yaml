@@ -58,7 +58,7 @@ jobs:
       - name: Check out repository code
         uses: actions/checkout@v2
       - name: Checkov
-        run: checkov -d . -o sarif
+        run: checkov -d . --framework terraform -o sarif
         shell: bash
       - name: Upload scan result file
         uses: github/codeql-action/upload-sarif@v2
