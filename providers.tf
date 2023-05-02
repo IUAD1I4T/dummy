@@ -87,8 +87,8 @@ provider "kubernetes" {
 }
 
 provider "github" {
-  token = data.vault_generic_secret.github.data["token"]
+  token    = data.vault_generic_secret.github.data["token"]
   base_url = data.vault_generic_secret.github.data["url"]
-  owner = data.vault_generic_secret.github.data["owner"]
+  owner    = data.vault_generic_secret.github.data["owner"]
 }
 
