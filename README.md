@@ -16,7 +16,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 4.37.0 |
-| <a name="requirement_github"></a> [github](#requirement\_github) | 5.23.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.13.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -26,12 +25,11 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 4.37.0 |
-| <a name="provider_github"></a> [github](#provider\_github) | 5.23.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 4.37.0 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
-| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.13.0 |
-| <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
-| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | ~> 3.8.0 |
+| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | 2.13.1 |
+| <a name="provider_vault"></a> [vault](#provider\_vault) | 3.8.0 |
+| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | 3.8.0 |
 
 ## Modules
 
@@ -44,8 +42,6 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Type |
 |------|------|
-| [github_repository_file.deployment](https://registry.terraform.io/providers/integrations/github/5.23.0/docs/resources/repository_file) | resource |
-| [github_repository_file.vault](https://registry.terraform.io/providers/integrations/github/5.23.0/docs/resources/repository_file) | resource |
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
@@ -60,8 +56,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
-| [github_repository.deployment](https://registry.terraform.io/providers/integrations/github/5.23.0/docs/data-sources/repository) | data source |
-| [vault_generic_secret.github](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_policy_document.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/policy_document) | data source |
