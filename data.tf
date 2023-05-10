@@ -58,8 +58,3 @@ data "aws_eks_cluster" "eks_cluster" {
 data "aws_eks_cluster_auth" "eks_cluster" {
   name = var.eks_cluster_name
 }
-
-data "vault_generic_secret" "github" {
-  provider = vault.common
-  path     = "secret/domain-provisioning/global/github-bot"
-}
