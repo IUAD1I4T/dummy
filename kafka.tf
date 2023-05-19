@@ -81,3 +81,23 @@ resource "kafka_acl" "group_describe" {
   acl_operation       = "Describe"
   acl_permission_type = "Allow"
 }
+
+resource "kafka_acl" "feature_group_read" {
+  resource_name                = "${var.service_name}-feature-${var.environment}-"
+  resource_pattern_type_filter = "Prefixed"
+  resource_type                = "Group"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "Read"
+  acl_permission_type          = "Allow"
+}
+
+resource "kafka_acl" "feature_group_describe" {
+  resource_name                = "${var.service_name}-feature-${var.environment}-"
+  resource_pattern_type_filter = "Prefixed"
+  resource_type                = "Group"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "Describe"
+  acl_permission_type          = "Allow"
+}
