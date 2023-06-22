@@ -9,4 +9,6 @@ locals {
   describe_to_topic_mapping = merge(
     { for topic in var.read_topics : "${topic}-describe" => topic },
   { for topic in var.write_topics : "${topic}-describe" => topic })
+
+  pca_arn = coalesce(var.certificate_authority_arn, var.certificate_authority_arns_map[var.environment])
 }

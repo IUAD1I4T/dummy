@@ -1,0 +1,17 @@
+---
+name: Terraform module release
+
+on:
+  push:
+    branches:
+    - main
+  pull_request:
+    types:
+    - labeled
+
+jobs:
+  call:
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: raiffeisen/ua-avalaunch-workflows/.github/workflows/release.yaml@main
