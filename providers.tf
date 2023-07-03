@@ -64,8 +64,8 @@ provider "kafka" {
   ### export KAFKA_CLIENT_CERT=$(vault kv get --field=certificate secret/jenkins/kafka-module-test)
   bootstrap_servers = var.kafka_brokers_list
   tls_enabled       = true
-  client_cert       = data.vault_generic_secret.kafka.data["certificate"]
-  client_key        = data.vault_generic_secret.kafka.data["key"]
+  client_cert       = data.vault_generic_secret.kafka.data[var.certificate_path]
+  client_key        = data.vault_generic_secret.kafka.data[var.private_key_path]
 }
 
 provider "ldap" {
@@ -85,4 +85,3 @@ provider "kubernetes" {
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.eks_cluster.certificate_authority[0].data)
   token                  = data.aws_eks_cluster_auth.eks_cluster.token
 }
-

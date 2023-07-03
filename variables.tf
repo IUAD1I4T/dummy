@@ -201,6 +201,35 @@ variable "read_topics" {
   type        = list(string)
   default     = []
 }
+
+variable "certificate_validity_in_days" {
+  description = "How long certificate will be valid in days."
+  type        = number
+  default     = 395
+}
+
+variable "certificate_authority_arn" {
+  type        = string
+  description = "Private CA ARN(Shared by IT Security on org level)"
+  default     = ""
+}
+
+variable "certificate_authority_arns_map" {
+  type        = map(string)
+  description = "Private CA ARNs(Shared by IT Security on org level)"
+}
+
+variable "certificate_path" {
+  description = "A key that identifies certificate in vault secret"
+  type        = string
+  default     = "certificate"
+}
+
+variable "private_key_path" {
+  description = "A key that identifies private key in vault secret"
+  type        = string
+  default     = "key"
+}
 #############################################################
 
 variable "eks_cluster_name" {
