@@ -20,6 +20,22 @@ inputs = {
   bind_user = "user"
   bind_password = "password"
 
+  # create database in shared RDS
+  shared_rds_db_create = true
+
+  # create accounts for exteral services in shared RDS and grant them roles (admin or reader (by default - reader))
+  # credentials for these account will be placed in vault "secret/service-internal-secrets/ENV/TECH_DOMAIN/SERVICE_NAME/shared-rds-accounts"
+  shared_rds_db_accounts = {
+    # account named "account1" will be created and role "admin" will be granted
+    "account1" = {
+      role = "admin"
+    }
+
+    # account named "account2" will be created and default role "reader" will be granted
+    "account2" = {
+    }
+  }
+  
   kafka_create_certificate = true
 
   kafka_topics = { 

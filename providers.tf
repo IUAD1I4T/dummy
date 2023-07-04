@@ -85,3 +85,14 @@ provider "kubernetes" {
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.eks_cluster.certificate_authority[0].data)
   token                  = data.aws_eks_cluster_auth.eks_cluster.token
 }
+
+provider "postgresql" {
+  host            = data.vault_generic_secret.shared_rds.data["host"]
+  port            = 5432
+  database        = "postgres"
+  username        = data.vault_generic_secret.shared_rds.data["username"]
+  password        = data.vault_generic_secret.shared_rds.data["password"]
+  sslmode         = "require"
+  connect_timeout = 15
+  superuser       = "false"
+}

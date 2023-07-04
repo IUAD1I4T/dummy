@@ -8,7 +8,11 @@ A Terraform module for provisioning environment specific resources of a service.
 * `Kafka`
     * Certificate
     * Topics and access to them
-
+* Shared RDS database
+    * Database
+    * Credentials for external services
+    * Vault secrets
+    
 <!-- BEGINNING OF PRE-COMMIT-TERRAFORM DOCS HOOK -->
 ## Requirements
 

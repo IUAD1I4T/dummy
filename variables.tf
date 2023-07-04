@@ -21,6 +21,11 @@ variable "tech_domain_name" {
   type        = string
 }
 
+variable "business_domain_name" {
+  description = "Business domain name"
+  type        = string
+}
+
 variable "github_organization" {
   description = "GitHub organization name"
   type        = string
