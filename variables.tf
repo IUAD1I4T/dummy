@@ -241,3 +241,20 @@ variable "eks_cluster_name" {
   type        = string
   description = "Kubernetes cluster name to get configuration credentials for kubernetes provider"
 }
+
+#############################################################
+
+variable "shared_rds_db_accounts" {
+  description = "Shared RDS accounts definitions"
+  type = map(object({
+    role   = optional(string, "reader")
+    tables = optional(map(any))
+  }))
+  default = {}
+}
+
+variable "shared_rds_db_create" {
+  description = "Is shared RDS should be created"
+  type        = bool
+  default     = false
+}
