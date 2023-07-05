@@ -58,3 +58,8 @@ data "aws_eks_cluster" "eks_cluster" {
 data "aws_eks_cluster_auth" "eks_cluster" {
   name = var.eks_cluster_name
 }
+
+data "vault_generic_secret" "shared_rds" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/${var.environment}/shared-rds/${var.business_domain_name}"
+}
