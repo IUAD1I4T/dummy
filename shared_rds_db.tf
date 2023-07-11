@@ -35,6 +35,15 @@ resource "postgresql_role" "shared_rds_db_readers_role" {
   name  = format("%s-readers", local.shared_rds_db_name)
 }
 
+resource "postgresql_grant" "shared_rds_db_grant_all_for_admins" {
+  count       = var.shared_rds_db_create ? 1 : 0
+  database    = postgresql_database.shared_rds_service_db[0].name
+  role        = postgresql_role.shared_rds_db_admins_role[0].name
+  schema      = "public"
+  object_type = "schema"
+  privileges  = ["ALL"]
+}
+
 resource "postgresql_grant" "shared_rds_db_grant_connect_for_readers" {
   count       = var.shared_rds_db_create ? 1 : 0
   database    = postgresql_database.shared_rds_service_db[0].name
