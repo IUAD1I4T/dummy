@@ -101,7 +101,8 @@ resource "postgresql_grant" "shared_rds_db_revoke_public_schema_access" {
   object_type = "schema"
   privileges  = []
   depends_on = [
-    postgresql_grant_role.shared_rds_db_grant_postgres_role
+    postgresql_grant_role.shared_rds_db_grant_postgres_role,
+    postgresql_grant.shared_rds_db_revoke_public_db_access
   ]
 }
 
