@@ -1,8 +1,12 @@
-
 # Admins role (owner)
 resource "postgresql_role" "shared_rds_db_admins_role" {
   count = var.shared_rds_db_create ? 1 : 0
   name  = format("%s-admins", local.shared_rds_db_name)
+  lifecycle {
+    ignore_changes = [
+      roles,
+    ]
+  }
 }
 
 # grant postgres admin role 
@@ -33,6 +37,35 @@ resource "postgresql_role" "shared_rds_db_service_role" {
 resource "postgresql_role" "shared_rds_db_readers_role" {
   count = var.shared_rds_db_create ? 1 : 0
   name  = format("%s-readers", local.shared_rds_db_name)
+  lifecycle {
+    ignore_changes = [
+      roles,
+    ]
+  }
+}
+
+resource "postgresql_grant" "shared_rds_db_grant_connect_for_admins" {
+  count       = var.shared_rds_db_create ? 1 : 0
+  database    = postgresql_database.shared_rds_service_db[0].name
+  role        = postgresql_role.shared_rds_db_admins_role[0].name
+  object_type = "database"
+  privileges  = ["CONNECT", "CREATE", "TEMPORARY"]
+}
+resource "postgresql_grant" "shared_rds_db_grant_connect_for_readers" {
+  count       = var.shared_rds_db_create ? 1 : 0
+  database    = postgresql_database.shared_rds_service_db[0].name
+  role        = postgresql_role.shared_rds_db_readers_role[0].name
+  object_type = "database"
+  privileges  = ["CONNECT"]
+}
+
+resource "postgresql_grant" "shared_rds_db_grant_all_for_postgres" {
+  count       = var.shared_rds_db_create ? 1 : 0
+  database    = postgresql_database.shared_rds_service_db[0].name
+  role        = "postgres"
+  schema      = "public"
+  object_type = "schema"
+  privileges  = ["CREATE", "USAGE"]
 }
 
 resource "postgresql_grant" "shared_rds_db_grant_all_for_admins" {
@@ -41,15 +74,7 @@ resource "postgresql_grant" "shared_rds_db_grant_all_for_admins" {
   role        = postgresql_role.shared_rds_db_admins_role[0].name
   schema      = "public"
   object_type = "schema"
-  privileges  = ["ALL"]
-}
-
-resource "postgresql_grant" "shared_rds_db_grant_connect_for_readers" {
-  count       = var.shared_rds_db_create ? 1 : 0
-  database    = postgresql_database.shared_rds_service_db[0].name
-  role        = postgresql_role.shared_rds_db_readers_role[0].name
-  object_type = "database"
-  privileges  = ["CONNECT"]
+  privileges  = ["CREATE", "USAGE"]
 }
 
 resource "postgresql_grant" "shared_rds_db_grant_usage_for_readers" {
@@ -61,38 +86,6 @@ resource "postgresql_grant" "shared_rds_db_grant_usage_for_readers" {
   privileges  = ["USAGE"]
 }
 
-resource "postgresql_default_privileges" "shared_rds_db_grant_read_only_tables_for_readers" {
-  count       = var.shared_rds_db_create ? 1 : 0
-  database    = postgresql_database.shared_rds_service_db[0].name
-  role        = postgresql_role.shared_rds_db_readers_role[0].name
-  schema      = "public"
-  owner       = postgresql_role.shared_rds_db_admins_role[0].name
-  object_type = "table"
-  privileges  = ["SELECT", "REFERENCES"]
-}
-
-resource "postgresql_default_privileges" "shared_rds_db_grant_read_only_sequences_for_readers" {
-  count       = var.shared_rds_db_create ? 1 : 0
-  database    = postgresql_database.shared_rds_service_db[0].name
-  role        = postgresql_role.shared_rds_db_readers_role[0].name
-  schema      = "public"
-  owner       = postgresql_role.shared_rds_db_admins_role[0].name
-  object_type = "sequence"
-  privileges  = ["SELECT", "USAGE"]
-}
-
-# Revoke default accesses for public 
-resource "postgresql_grant" "shared_rds_db_revoke_public_db_access" {
-  count       = var.shared_rds_db_create ? 1 : 0
-  database    = postgresql_database.shared_rds_service_db[0].name
-  role        = "public"
-  object_type = "database"
-  privileges  = []
-  depends_on = [
-    postgresql_grant_role.shared_rds_db_grant_postgres_role
-  ]
-}
-
 resource "postgresql_grant" "shared_rds_db_revoke_public_schema_access" {
   count       = var.shared_rds_db_create ? 1 : 0
   database    = postgresql_database.shared_rds_service_db[0].name
@@ -101,8 +94,7 @@ resource "postgresql_grant" "shared_rds_db_revoke_public_schema_access" {
   object_type = "schema"
   privileges  = []
   depends_on = [
-    postgresql_grant_role.shared_rds_db_grant_postgres_role,
-    postgresql_grant.shared_rds_db_revoke_public_db_access
+    postgresql_grant_role.shared_rds_db_grant_postgres_role
   ]
 }
 
@@ -150,3 +142,16 @@ resource "postgresql_grant_role" "shared_rds_db_grant_roles" {
   ]
 }
 
+resource "postgresql_grant_role" "shared_rds_db_grant_admin_roles" {
+  count = var.shared_rds_db_create ? 1 : 0
+
+  role       = postgresql_role.shared_rds_db_admins_role[0].name
+  grant_role = "pg_write_all_data"
+}
+
+resource "postgresql_grant_role" "shared_rds_db_grant_reader_roles" {
+  count = var.shared_rds_db_create ? 1 : 0
+
+  role       = postgresql_role.shared_rds_db_readers_role[0].name
+  grant_role = "pg_read_all_data"
+}
