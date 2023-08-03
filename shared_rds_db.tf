@@ -149,7 +149,7 @@ resource "postgresql_grant_role" "shared_rds_db_grant_admin_roles" {
   grant_role = "pg_write_all_data"
 }
 
-resource "postgresql_grant_role" "shared_rds_db_grant_admin_read_roles" {
+resource "postgresql_grant_role" "shared_rds_db_grant_admin_read_role" {
   count = var.shared_rds_db_create ? 1 : 0
 
   role       = postgresql_role.shared_rds_db_admins_role[0].name
