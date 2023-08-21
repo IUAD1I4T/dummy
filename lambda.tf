@@ -46,7 +46,7 @@ data "aws_iam_policy_document" "lambda_policy" {
   count = var.is_lambda ? 1 : 0
 
   statement {
-    sid    = "Allow Lambda management"
+    sid    = "AllowLambdaManagement"
     effect = "Allow"
     actions = [
       "lambda:*"
@@ -60,7 +60,7 @@ data "aws_iam_policy_document" "lambda_policy" {
 resource "aws_iam_policy" "lambda_policy" {
   count = var.is_lambda ? 1 : 0
 
-  name        = "${local.repository_name}-${var.environment}-Lambda"
+  name        = "${local.repository_name}-${var.environment}-lambda-runner"
   path        = "/"
   description = "Github runner IAM policy for Lambda"
   policy      = data.aws_iam_policy_document.lambda_policy[0].json
