@@ -268,12 +268,6 @@ variable "is_lambda" {
   default     = false
 }
 
-variable "lambda_s3_bucket_name" {
-  description = "S3 bucket name"
-  type        = string
-  default     = null
-}
-
 variable "lambda_iam_role_arn" {
   description = "IAM role arn to attach to Lambda"
   type        = string
@@ -358,6 +352,13 @@ variable "lambda_allowed_triggers" {
     source_arn   = optional(string, null)
   }))
 }
+
+variable "lambda_github_runner_vault_secret_path" {
+  description = "Vault path for Lambda CI/CD secret"
+  type        = string
+  default     = "secret/domain-provisioning"
+}
+
 
 ############################################################
 

@@ -47,3 +47,15 @@ resource "vault_generic_secret" "service_account_secret" {
 EOT
 }
 
+resource "vault_generic_secret" "lambda_github_runner_vault_secret" {
+  count    = var.is_lambda ? 1 : 0
+  provider = vault.common
+
+  path = "${var.lambda_github_runner_vault_secret_path}/${var.environment}/lambda-runner/${local.repository_name}"
+
+  data_json = <<EOT
+{
+  "workload_iam_role_arn": "${module.github_runner_assumed_iam_role[0].iam_role_arn}",
+}
+EOT
+}

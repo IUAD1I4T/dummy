@@ -5,7 +5,6 @@ module "lambda" {
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git?ref=AVALAUNCH-4518"
 
   s3_bucket_create               = false
-  s3_bucket_name                 = var.lambda_s3_bucket_name
   name                           = "${local.repository_name}-${var.environment}"
   description                    = "Lambda function provisioned by AVALaunch Service Provisioner"
   iam_role_arn                   = var.lambda_iam_role_arn
