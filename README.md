@@ -63,11 +63,12 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kubernetes_manifest.action_runner_hpa](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
 | [postgresql_database.shared_rds_service_db](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/database) | resource |
 | [postgresql_grant.shared_rds_db_grant_all_for_admins](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
+| [postgresql_grant.shared_rds_db_grant_all_for_postgres](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_grant_connect_for_admins](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_grant_connect_for_readers](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_grant_usage_for_readers](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
-| [postgresql_grant.shared_rds_db_revoke_public_db_access](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_revoke_public_schema_access](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
+| [postgresql_grant_role.shared_rds_db_grant_admin_read_role](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant_role) | resource |
 | [postgresql_grant_role.shared_rds_db_grant_admin_roles](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant_role) | resource |
 | [postgresql_grant_role.shared_rds_db_grant_postgres_role](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant_role) | resource |
 | [postgresql_grant_role.shared_rds_db_grant_reader_roles](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant_role) | resource |

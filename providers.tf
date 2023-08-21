@@ -45,8 +45,9 @@ provider "vault" {
     path = var.common_vault_auth_login_path
 
     parameters = {
-      role = var.common_vault_role_name
-      jwt  = file(var.common_vault_jwt_path)
+      role      = var.common_vault_role_name
+      jwt       = file(var.common_vault_jwt_path)
+      token_ttl = "6h"
     }
   }
 }
