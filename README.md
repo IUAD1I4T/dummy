@@ -42,13 +42,17 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
+| <a name="module_github_runner_assumed_iam_role"></a> [github\_runner\_assumed\_iam\_role](#module\_github\_runner\_assumed\_iam\_role) | terraform-aws-modules/iam/aws//modules/iam-assumable-role | v5.28.0 |
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
+| <a name="module_lambda"></a> [lambda](#module\_lambda) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git | AVALAUNCH-4518 |
 
 ## Resources
 
 | Name | Type |
 |------|------|
+| [aws_iam_policy.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
+| [aws_iam_role_policy_attachment.lambda_policy_attachment](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
@@ -85,6 +89,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
+| [aws_iam_policy_document.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
@@ -94,11 +99,13 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
+| <a name="input_aws_tags"></a> [aws\_tags](#input\_aws\_tags) | Tags for AWS resources created by module | `map(string)` | `{}` | no |
 | <a name="input_business_domain_name"></a> [business\_domain\_name](#input\_business\_domain\_name) | Business domain name | `string` | n/a | yes |
 | <a name="input_certificate_authority_arn"></a> [certificate\_authority\_arn](#input\_certificate\_authority\_arn) | Private CA ARN(Shared by IT Security on org level) | `string` | `""` | no |
 | <a name="input_certificate_authority_arns_map"></a> [certificate\_authority\_arns\_map](#input\_certificate\_authority\_arns\_map) | Private CA ARNs(Shared by IT Security on org level) | `map(string)` | n/a | yes |
 | <a name="input_certificate_path"></a> [certificate\_path](#input\_certificate\_path) | A key that identifies certificate in vault secret | `string` | `"certificate"` | no |
 | <a name="input_certificate_validity_in_days"></a> [certificate\_validity\_in\_days](#input\_certificate\_validity\_in\_days) | How long certificate will be valid in days. | `number` | `395` | no |
+| <a name="input_common_aws_account_id"></a> [common\_aws\_account\_id](#input\_common\_aws\_account\_id) | AWS account id of common account | `string` | n/a | yes |
 | <a name="input_common_vault_auth_login_path"></a> [common\_vault\_auth\_login\_path](#input\_common\_vault\_auth\_login\_path) | Common Vault auth backend path | `string` | `"auth/kubernetes/login"` | no |
 | <a name="input_common_vault_jwt_path"></a> [common\_vault\_jwt\_path](#input\_common\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_common_vault_role_name"></a> [common\_vault\_role\_name](#input\_common\_vault\_role\_name) | Common Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
@@ -110,11 +117,28 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
 | <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
 | <a name="input_github_runner"></a> [github\_runner](#input\_github\_runner) | n/a | <pre>object({<br><br>    minReplicas = optional(string, "0")<br>    maxReplicas = optional(string, "10")<br><br>    node_pool  = optional(string, "compute")<br>    toleration = optional(string, "compute")<br><br>    ## How long runner can be free(without jobs), before scaledown.<br>    scaleUpDuration = optional(string, "5m0s")<br><br>    dockerdContainerResources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "2")<br>        memory = optional(string, "3Gi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "4")<br>        memory = optional(string, "8Gi")<br>      }), {})<br><br>    }))<br><br>    resources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "100m")<br>        memory = optional(string, "512Mi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "500m")<br>        memory = optional(string, "1Gi")<br>      }), {})<br><br>    }))<br>  })</pre> | `{}` | no |
+| <a name="input_is_lambda"></a> [is\_lambda](#input\_is\_lambda) | Is this Lambda service | `bool` | `false` | no |
 | <a name="input_is_system_tests"></a> [is\_system\_tests](#input\_is\_system\_tests) | This service is system tests | `bool` | `false` | no |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
+| <a name="input_lambda_allowed_triggers"></a> [lambda\_allowed\_triggers](#input\_lambda\_allowed\_triggers) | Map of allowed triggers to create Lambda permissions | <pre>map(object({<br>    statement_id = optional(string, null)<br>    principal    = optional(string, null)<br>    source_arn   = optional(string, null)<br>  }))</pre> | n/a | yes |
+| <a name="input_lambda_architectures"></a> [lambda\_architectures](#input\_lambda\_architectures) | Instruction set architecture for your Lambda function. Valid values are x86\_64 and arm64. Default is x86\_64. Removing this attribute, function's architecture stay the same. | `list(string)` | <pre>[<br>  "x86_64"<br>]</pre> | no |
+| <a name="input_lambda_description"></a> [lambda\_description](#input\_lambda\_description) | Lambda function description | `string` | `null` | no |
+| <a name="input_lambda_environment_variables"></a> [lambda\_environment\_variables](#input\_lambda\_environment\_variables) | Map of environment variables that are accessible from the function code during execution | `map(string)` | `{}` | no |
+| <a name="input_lambda_event_source_mapping"></a> [lambda\_event\_source\_mapping](#input\_lambda\_event\_source\_mapping) | Map of event source mapping | <pre>map(object({<br>    event_source_arn                   = optional(string, null)<br>    batch_size                         = optional(number, null)<br>    maximum_batching_window_in_seconds = optional(number, null)<br>    enabled                            = optional(bool, true)<br>    starting_position                  = optional(string, null)<br>    starting_position_timestamp        = optional(string, null)<br>    parallelization_factor             = optional(number, null)<br>    maximum_retry_attempts             = optional(number, null)<br>    maximum_record_age_in_seconds      = optional(number, null)<br>    bisect_batch_on_function_error     = optional(bool, null)<br>    topics                             = optional(list(string), null)<br>    queues                             = optional(list(string), null)<br>    function_response_types            = optional(list(string), null)<br><br>    filter_criteria = optional(list(any))<br>  }))</pre> | n/a | yes |
+| <a name="input_lambda_handler"></a> [lambda\_handler](#input\_lambda\_handler) | Function entrypoint in your code | `string` | `null` | no |
+| <a name="input_lambda_iam_role_arn"></a> [lambda\_iam\_role\_arn](#input\_lambda\_iam\_role\_arn) | IAM role arn to attach to Lambda | `string` | `null` | no |
+| <a name="input_lambda_kms_key_arn"></a> [lambda\_kms\_key\_arn](#input\_lambda\_kms\_key\_arn) | KMS key arn to attach to Lambda | `string` | `null` | no |
+| <a name="input_lambda_layers"></a> [lambda\_layers](#input\_lambda\_layers) | List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function | `list(string)` | `null` | no |
+| <a name="input_lambda_memory_size"></a> [lambda\_memory\_size](#input\_lambda\_memory\_size) | Amount of memory in MB your Lambda Function can use at runtime. Defaults to 128 | `number` | `128` | no |
+| <a name="input_lambda_name"></a> [lambda\_name](#input\_lambda\_name) | Lambda function name | `string` | `null` | no |
+| <a name="input_lambda_reserved_concurrent_executions"></a> [lambda\_reserved\_concurrent\_executions](#input\_lambda\_reserved\_concurrent\_executions) | Amount of reserved concurrent executions for this lambda function. A value of 0 disables lambda from being triggered and -1 removes any concurrency limitations. Defaults to Unreserved Concurrency Limits -1 | `number` | `-1` | no |
+| <a name="input_lambda_runtime"></a> [lambda\_runtime](#input\_lambda\_runtime) | Identifier of the function's runtime | `string` | `null` | no |
+| <a name="input_lambda_s3_bucket_create"></a> [lambda\_s3\_bucket\_create](#input\_lambda\_s3\_bucket\_create) | Wether to create S3 bucket for function code. If false module expect you to define name of existing S3 bucket | `bool` | `true` | no |
+| <a name="input_lambda_s3_bucket_name"></a> [lambda\_s3\_bucket\_name](#input\_lambda\_s3\_bucket\_name) | S3 bucket name | `string` | `null` | no |
+| <a name="input_lambda_timeout"></a> [lambda\_timeout](#input\_lambda\_timeout) | The amount of time your Lambda Function has to run in seconds | `number` | `3` | no |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |

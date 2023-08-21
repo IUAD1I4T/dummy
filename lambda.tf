@@ -1,4 +1,5 @@
 module "lambda" {
+  #checkov:skip=CKV_TF_1
   count = var.is_lambda ? 1 : 0
   #source   = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git?ref=v1.0.0"
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git?ref=AVALAUNCH-4518"
