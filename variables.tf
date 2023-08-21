@@ -268,26 +268,8 @@ variable "is_lambda" {
   default     = false
 }
 
-variable "lambda_s3_bucket_create" {
-  description = "Wether to create S3 bucket for function code. If false module expect you to define name of existing S3 bucket"
-  type        = bool
-  default     = true
-}
-
 variable "lambda_s3_bucket_name" {
   description = "S3 bucket name"
-  type        = string
-  default     = null
-}
-
-variable "lambda_name" {
-  description = "Lambda function name"
-  type        = string
-  default     = null
-}
-
-variable "lambda_description" {
-  description = "Lambda function description"
   type        = string
   default     = null
 }
@@ -334,12 +316,6 @@ variable "lambda_runtime" {
   default     = null
 }
 
-variable "lambda_layers" {
-  description = "List of Lambda Layer Version ARNs (maximum of 5) to attach to your Lambda Function"
-  type        = list(string)
-  default     = null
-}
-
 variable "lambda_timeout" {
   description = "The amount of time your Lambda Function has to run in seconds"
   type        = number
@@ -383,6 +359,9 @@ variable "lambda_allowed_triggers" {
   }))
 }
 
+############################################################
+
+###################### AWS variables #######################
 variable "common_aws_account_id" {
   description = "AWS account id of common account"
   type        = string

@@ -15,7 +15,6 @@ module "lambda" {
   memory_size                    = var.lambda_memory_size
   reserved_concurrent_executions = var.lambda_reserved_concurrent_executions
   runtime                        = var.lambda_runtime
-  layers                         = var.lambda_layers
   timeout                        = var.lambda_timeout
   environment_variables          = var.lambda_environment_variables
   event_source_mapping           = var.lambda_event_source_mapping
@@ -53,7 +52,7 @@ data "aws_iam_policy_document" "lambda_policy" {
       "lambda:*"
     ]
     resources = [
-      module.lambda.function_arn
+      module.lambda[0].function_arn
     ]
   }
 }
