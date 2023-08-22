@@ -55,7 +55,7 @@ resource "vault_generic_secret" "lambda_github_runner_vault_secret" {
 
   data_json = <<EOT
 {
-  "workload_iam_role_arn": "${module.github_runner_assumed_iam_role[0].iam_role_arn}",
+  "workload_iam_role_arn": "${module.github_runner_assumed_iam_role[0].iam_role_arn}"
 }
 EOT
 }
