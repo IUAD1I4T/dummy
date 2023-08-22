@@ -34,7 +34,7 @@ module "github_runner_assumed_iam_role" {
   role_requires_mfa = false
 
   trusted_role_arns = [
-    "arn:aws:iam::${var.common_aws_account_id}:role/${local.repository_name}-${var.environment}-lambda-runner",
+    "arn:aws:iam::${var.common_aws_account_id}:role/${local.repository_name}-lambda-runner",
   ]
 
   tags = var.aws_tags
