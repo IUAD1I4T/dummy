@@ -43,7 +43,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_github_runner_assumed_iam_role"></a> [github\_runner\_assumed\_iam\_role](#module\_github\_runner\_assumed\_iam\_role) | terraform-aws-modules/iam/aws//modules/iam-assumable-role | v5.28.0 |
-| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.0 |
+| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.1 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
 | <a name="module_lambda"></a> [lambda](#module\_lambda) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git | AVALAUNCH-4518 |
 
