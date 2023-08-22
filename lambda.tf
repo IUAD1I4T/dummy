@@ -30,8 +30,7 @@ module "github_runner_assumed_iam_role" {
 
   role_name = "${local.repository_name}-${var.environment}-lambda-runner"
 
-  create_role            = true
-  allow_self_assume_role = true
+  create_role = true
 
   trusted_role_arns = [
     "arn:aws:iam::${var.common_aws_account_id}:role/${local.repository_name}-${var.environment}-lambda-runner"
@@ -45,10 +44,10 @@ data "aws_iam_policy_document" "lambda_policy" {
   count = var.is_lambda ? 1 : 0
 
   statement {
-    sid    = "AllowLambdaManagement"
+    sid    = "AllowLambdaUpdate"
     effect = "Allow"
     actions = [
-      "lambda:*"
+      "lambda:UpdateFunctionCode"
     ]
     resources = [
       module.lambda[0].function_arn
