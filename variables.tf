@@ -271,13 +271,11 @@ variable "is_lambda" {
 variable "lambda_iam_role_arn" {
   description = "IAM role arn to attach to Lambda"
   type        = string
-  default     = null
 }
 
 variable "lambda_kms_key_arn" {
   description = "KMS key arn to attach to Lambda"
   type        = string
-  default     = null
 }
 
 variable "lambda_architectures" {
@@ -289,7 +287,6 @@ variable "lambda_architectures" {
 variable "lambda_handler" {
   description = "Function entrypoint in your code"
   type        = string
-  default     = null
 }
 
 variable "lambda_memory_size" {
@@ -307,7 +304,6 @@ variable "lambda_reserved_concurrent_executions" {
 variable "lambda_runtime" {
   description = "Identifier of the function's runtime"
   type        = string
-  default     = null
 }
 
 variable "lambda_timeout" {
@@ -342,6 +338,7 @@ variable "lambda_event_source_mapping" {
 
     filter_criteria = optional(list(any))
   }))
+  default = {}
 }
 
 variable "lambda_allowed_triggers" {
@@ -351,6 +348,7 @@ variable "lambda_allowed_triggers" {
     principal    = optional(string, null)
     source_arn   = optional(string, null)
   }))
+  default = {}
 }
 
 variable "lambda_github_runner_vault_secret_path" {
