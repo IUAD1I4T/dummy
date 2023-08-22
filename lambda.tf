@@ -30,7 +30,8 @@ module "github_runner_assumed_iam_role" {
 
   role_name = "${local.repository_name}-${var.environment}-lambda-runner"
 
-  create_role = true
+  create_role       = true
+  role_requires_mfa = false
 
   trusted_role_arns = [
     "arn:aws:iam::${var.common_aws_account_id}:role/${local.repository_name}-${var.environment}-lambda-runner",
