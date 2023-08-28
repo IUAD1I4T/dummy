@@ -77,4 +77,15 @@ data "aws_iam_policy_document" "lambda_policy" {
       module.lambda[0].function_arn
     ]
   }
+
+  statement {
+    sid    = "AllowKMSUsage"
+    effect = "Allow"
+    actions = [
+      "kms:Decrypt"
+    ]
+    resources = [
+      var.var.lambda_kms_key_arn
+    ]
+  }
 }
