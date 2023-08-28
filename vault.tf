@@ -1,5 +1,5 @@
 resource "vault_kubernetes_auth_backend_role" "this" {
-  count                            = var.external_service || var.is_lambda ? 0 : 1
+  count                            = var.external_service ? 0 : 1
   backend                          = var.vault_kubernetes_backend_path
   role_name                        = "app-${var.environment}-${local.tech_domain_name}-${var.service_name}"
   bound_service_account_names      = [var.service_name, "app-${var.environment}-${var.service_name}"]
@@ -10,7 +10,7 @@ resource "vault_kubernetes_auth_backend_role" "this" {
 }
 
 resource "vault_policy" "this" {
-  count  = var.external_service || var.is_lambda ? 0 : 1
+  count  = var.external_service ? 0 : 1
   name   = "app-${var.environment}-${local.tech_domain_name}-${var.service_name}"
   policy = data.vault_policy_document.this.hcl
 }
@@ -43,19 +43,6 @@ resource "vault_generic_secret" "service_account_secret" {
   "db_name": "${local.shared_rds_db_name}",
   "username": "${local.shared_rds_db_name}",
   "password": "${random_password.shared_rds_db_service_role_password[0].result}"
-}
-EOT
-}
-
-resource "vault_generic_secret" "lambda_github_runner_vault_secret" {
-  count    = var.is_lambda ? 1 : 0
-  provider = vault.common
-
-  path = "${var.lambda_github_runner_vault_secret_path}/${var.environment}/lambda-runner/${local.repository_name}"
-
-  data_json = <<EOT
-{
-  "workload_iam_role_arn": "${module.github_runner_assumed_iam_role[0].iam_role_arn}"
 }
 EOT
 }

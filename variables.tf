@@ -351,13 +351,6 @@ variable "lambda_allowed_triggers" {
   default = {}
 }
 
-variable "lambda_github_runner_vault_secret_path" {
-  description = "Vault path for Lambda CI/CD secret"
-  type        = string
-  default     = "secret/domain-provisioning"
-}
-
-
 ############################################################
 
 ###################### AWS variables #######################
