@@ -63,3 +63,18 @@ data "vault_generic_secret" "shared_rds" {
   provider = vault.common
   path     = "secret/domain-provisioning/${var.environment}/shared-rds/${var.business_domain_name}"
 }
+
+data "aws_iam_policy_document" "lambda_policy" {
+  count = var.is_lambda ? 1 : 0
+
+  statement {
+    sid    = "AllowLambdaUpdate"
+    effect = "Allow"
+    actions = [
+      "lambda:UpdateFunctionCode"
+    ]
+    resources = [
+      module.lambda[0].function_arn
+    ]
+  }
+}

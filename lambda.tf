@@ -14,9 +14,16 @@ module "lambda" {
   reserved_concurrent_executions = var.lambda_reserved_concurrent_executions
   runtime                        = var.lambda_runtime
   timeout                        = var.lambda_timeout
-  environment_variables          = var.lambda_environment_variables
   event_source_mapping           = var.lambda_event_source_mapping
   allowed_triggers               = var.lambda_allowed_triggers
+
+  environment_variables = merge(
+    var.lambda_environment_variables,
+    {
+      LDAP_USERNAME = "${local.tech_domain_name}-${var.service_name}-${var.environment}",
+      LDAP_PASSWORD = module.ldap_user.ad_bot_password
+    }
+  )
 
   tags = var.aws_tags
 }
@@ -40,21 +47,6 @@ module "github_runner_assumed_iam_role" {
 }
 
 ### Lambda IAM
-data "aws_iam_policy_document" "lambda_policy" {
-  count = var.is_lambda ? 1 : 0
-
-  statement {
-    sid    = "AllowLambdaUpdate"
-    effect = "Allow"
-    actions = [
-      "lambda:UpdateFunctionCode"
-    ]
-    resources = [
-      module.lambda[0].function_arn
-    ]
-  }
-}
-
 resource "aws_iam_policy" "lambda_policy" {
   count = var.is_lambda ? 1 : 0
 
