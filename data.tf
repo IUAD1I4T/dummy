@@ -85,7 +85,7 @@ data "aws_iam_policy_document" "lambda_policy" {
       "kms:Decrypt"
     ]
     resources = [
-      var.var.lambda_kms_key_arn
+      var.lambda_kms_key_arn
     ]
   }
 }
