@@ -358,14 +358,14 @@ variable "lambda_allowed_triggers" {
 }
 
 variable "lambda_vpc_subnet_ids" {
-  description = "List of subnet ids when Lambda Function should run in the VPC. Usually private or intra subnets."
+  description = "List of subnet ids when Lambda Function should run in the VPC. Usually private or intra subnets"
   type        = list(string)
   default     = null
 }
 
-variable "lambda_vpc_security_group_ids" {
-  description = "List of security group ids when Lambda Function should run in the VPC."
-  type        = list(string)
+variable "lambda_vpc_id" {
+  description = "VPC id where to create security group for Lambda"
+  type        = string
   default     = null
 }
 

@@ -16,7 +16,7 @@ module "lambda" {
   timeout                        = var.lambda_timeout
   event_source_mapping           = var.lambda_event_source_mapping
   allowed_triggers               = var.lambda_allowed_triggers
-  vpc_security_group_ids         = var.lambda_vpc_security_group_ids
+  vpc_security_group_ids         = [aws_security_group.lambda_security_group.id]
   vpc_subnet_ids                 = var.lambda_vpc_subnet_ids
 
   environment_variables = merge(
@@ -65,4 +65,21 @@ resource "aws_iam_role_policy_attachment" "lambda_policy_attachment" {
 
   role       = module.github_runner_assumed_iam_role[0].iam_role_name
   policy_arn = aws_iam_policy.lambda_policy[0].arn
+}
+
+resource "aws_security_group" "lambda_security_group" {
+  name        = "${local.repository_name}-${var.environment}-lambda-outbound"
+  description = "Allow Lambda outbound traffic"
+  vpc_id      = var.lambda_vpc_id
+
+  egress {
+    from_port        = 0
+    to_port          = 0
+    protocol         = "-1"
+    cidr_blocks      = ["0.0.0.0/0"]
+    ipv6_cidr_blocks = ["::/0"]
+    description      = "Allow Lambda outbound traffic"
+  }
+
+  tags = var.aws_tags
 }
