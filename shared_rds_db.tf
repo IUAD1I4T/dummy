@@ -132,7 +132,7 @@ resource "postgresql_role" "shared_rds_db_account_role" {
 }
 
 resource "postgresql_grant_role" "shared_rds_db_grant_roles" {
-  for_each = var.shared_rds_db_create ? { for table_priv in local.shared_rds_db_account_roles : "${table_priv.account_name}" => table_priv } : {}
+  for_each = var.shared_rds_db_create ? { for table_priv in local.shared_rds_db_account_roles : table_priv.account_name => table_priv } : {}
 
   role       = each.value.account_name
   grant_role = "${local.shared_rds_db_name}-${each.value.account_role}s"

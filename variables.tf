@@ -110,6 +110,16 @@ variable "common_vault_skip_tls_verify" {
   default     = false
 }
 
+variable "elasticsearch_url" {
+  description = "Elasticsearch URL e.g. - https://logs-client.dev.avalaunch.aval"
+  type        = string
+}
+
+variable "kibana_url" {
+  description = "Kibana URL e.g. - https://logs.dev.avalaunch.aval"
+  type        = string
+}
+
 variable "github_runner" {
   type = object({
 
