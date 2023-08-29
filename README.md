@@ -20,7 +20,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5 |
-| <a name="requirement_elasticsearch"></a> [elasticsearch](#requirement\_elasticsearch) | ~> 2.0.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -33,7 +32,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5 |
-| <a name="provider_elasticsearch"></a> [elasticsearch](#provider\_elasticsearch) | ~> 2.0.0 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.23.0 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
@@ -48,7 +46,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="module_github_runner_assumed_iam_role"></a> [github\_runner\_assumed\_iam\_role](#module\_github\_runner\_assumed\_iam\_role) | terraform-aws-modules/iam/aws//modules/iam-assumable-role | v5.28.0 |
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.1 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
-| <a name="module_lambda"></a> [lambda](#module\_lambda) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git | v1.0.0 |
+| <a name="module_lambda"></a> [lambda](#module\_lambda) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git | v1.1.0 |
 | <a name="module_ldap_user"></a> [ldap\_user](#module\_ldap\_user) | git::https://code.rbi.tech/raiffeisen/ua-tf-ldap-user.git | v1.2.0 |
 
 ## Resources
@@ -57,8 +55,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|------|
 | [aws_iam_policy.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
 | [aws_iam_role_policy_attachment.lambda_policy_attachment](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
-| [elasticsearch_opensearch_role.this](https://registry.terraform.io/providers/phillbaker/elasticsearch/latest/docs/resources/opensearch_role) | resource |
-| [elasticsearch_opensearch_roles_mapping.this](https://registry.terraform.io/providers/phillbaker/elasticsearch/latest/docs/resources/opensearch_roles_mapping) | resource |
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
@@ -97,7 +93,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
 | [aws_iam_policy_document.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
-| [vault_generic_secret.elasticsearch_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
@@ -121,7 +116,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_common_vault_url"></a> [common\_vault\_url](#input\_common\_vault\_url) | Common Vault URL e.g. - https://vault.common.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
 | <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
-| <a name="input_elasticsearch_url"></a> [elasticsearch\_url](#input\_elasticsearch\_url) | Elasticsearch URL e.g. - https://logs-client.dev.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
 | <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
@@ -132,7 +126,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
-| <a name="input_kibana_url"></a> [kibana\_url](#input\_kibana\_url) | Kibana URL e.g. - https://logs.dev.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_lambda_allowed_triggers"></a> [lambda\_allowed\_triggers](#input\_lambda\_allowed\_triggers) | Map of allowed triggers to create Lambda permissions | <pre>map(object({<br>    statement_id = optional(string, null)<br>    principal    = optional(string, null)<br>    source_arn   = optional(string, null)<br>  }))</pre> | `{}` | no |
 | <a name="input_lambda_architectures"></a> [lambda\_architectures](#input\_lambda\_architectures) | Instruction set architecture for your Lambda function. Valid values are x86\_64 and arm64. Default is x86\_64. Removing this attribute, function's architecture stay the same. | `list(string)` | <pre>[<br>  "x86_64"<br>]</pre> | no |
 | <a name="input_lambda_environment_variables"></a> [lambda\_environment\_variables](#input\_lambda\_environment\_variables) | Map of environment variables that are accessible from the function code during execution | `map(string)` | `{}` | no |
@@ -144,6 +137,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_lambda_reserved_concurrent_executions"></a> [lambda\_reserved\_concurrent\_executions](#input\_lambda\_reserved\_concurrent\_executions) | Amount of reserved concurrent executions for this lambda function. A value of 0 disables lambda from being triggered and -1 removes any concurrency limitations. Defaults to Unreserved Concurrency Limits -1 | `number` | `-1` | no |
 | <a name="input_lambda_runtime"></a> [lambda\_runtime](#input\_lambda\_runtime) | Identifier of the function's runtime | `string` | n/a | yes |
 | <a name="input_lambda_timeout"></a> [lambda\_timeout](#input\_lambda\_timeout) | The amount of time your Lambda Function has to run in seconds | `number` | `3` | no |
+| <a name="input_lambda_vpc_security_group_ids"></a> [lambda\_vpc\_security\_group\_ids](#input\_lambda\_vpc\_security\_group\_ids) | List of security group ids when Lambda Function should run in the VPC. | `list(string)` | `null` | no |
+| <a name="input_lambda_vpc_subnet_ids"></a> [lambda\_vpc\_subnet\_ids](#input\_lambda\_vpc\_subnet\_ids) | List of subnet ids when Lambda Function should run in the VPC. Usually private or intra subnets. | `list(string)` | `null` | no |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |

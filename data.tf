@@ -51,11 +51,6 @@ data "vault_generic_secret" "ldap" {
   path     = "secret/domain-provisioning/global/ldap-bot"
 }
 
-data "vault_generic_secret" "elasticsearch_bot" {
-  provider = vault.common
-  path     = "secret/domain-provisioning/${var.environment}/opendistro-bot"
-}
-
 data "aws_eks_cluster" "eks_cluster" {
   name = var.eks_cluster_name
 }

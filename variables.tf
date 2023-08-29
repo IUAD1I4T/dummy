@@ -110,16 +110,6 @@ variable "common_vault_skip_tls_verify" {
   default     = false
 }
 
-variable "elasticsearch_url" {
-  description = "Elasticsearch URL e.g. - https://logs-client.dev.avalaunch.aval"
-  type        = string
-}
-
-variable "kibana_url" {
-  description = "Kibana URL e.g. - https://logs.dev.avalaunch.aval"
-  type        = string
-}
-
 variable "github_runner" {
   type = object({
 
@@ -365,6 +355,18 @@ variable "lambda_allowed_triggers" {
     source_arn   = optional(string, null)
   }))
   default = {}
+}
+
+variable "lambda_vpc_subnet_ids" {
+  description = "List of subnet ids when Lambda Function should run in the VPC. Usually private or intra subnets."
+  type        = list(string)
+  default     = null
+}
+
+variable "lambda_vpc_security_group_ids" {
+  description = "List of security group ids when Lambda Function should run in the VPC."
+  type        = list(string)
+  default     = null
 }
 
 ############################################################

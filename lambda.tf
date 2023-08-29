@@ -1,7 +1,7 @@
 module "lambda" {
   #checkov:skip=CKV_TF_1
   count  = var.is_lambda ? 1 : 0
-  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git?ref=v1.0.0"
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-avalaunch-lambda.git?ref=v1.1.0"
 
   s3_bucket_create               = false
   name                           = "${local.repository_name}-${var.environment}"
@@ -16,6 +16,8 @@ module "lambda" {
   timeout                        = var.lambda_timeout
   event_source_mapping           = var.lambda_event_source_mapping
   allowed_triggers               = var.lambda_allowed_triggers
+  vpc_security_group_ids         = var.lambda_vpc_security_group_ids
+  vpc_subnet_ids                 = var.lambda_vpc_subnet_ids
 
   environment_variables = merge(
     var.lambda_environment_variables,
@@ -63,25 +65,4 @@ resource "aws_iam_role_policy_attachment" "lambda_policy_attachment" {
 
   role       = module.github_runner_assumed_iam_role[0].iam_role_name
   policy_arn = aws_iam_policy.lambda_policy[0].arn
-}
-
-# Lambda logs
-resource "elasticsearch_opensearch_role" "this" {
-  count       = var.is_lambda ? 1 : 0
-  role_name   = "${local.repository_name}-${var.environment}-write-lambda"
-  description = "${local.repository_name}-${var.environment}-write lambda role"
-
-  index_permissions {
-    index_patterns  = ["*${var.tech_domain_name}-${var.environment}-*"]
-    allowed_actions = ["write"]
-  }
-}
-
-resource "elasticsearch_opensearch_roles_mapping" "this" {
-  count       = var.is_lambda ? 1 : 0
-  role_name   = elasticsearch_opensearch_role.this[0].role_name
-  description = "${elasticsearch_opensearch_role.this[0].role_name} backend roles"
-  backend_roles = [
-    "${local.tech_domain_name}-${var.service_name}-${var.environment}"
-  ]
 }

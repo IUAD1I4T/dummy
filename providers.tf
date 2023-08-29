@@ -81,23 +81,6 @@ provider "ldap" {
   bind_password = data.vault_generic_secret.ldap.data["ldap_manager_password"]
 }
 
-provider "elasticsearch" {
-  # It is strongly recommended to configure this provider through the
-  # environment variables, so that each user can have
-  # separate credentials set in the environment.
-  #
-  ### ELASTICSEARCH_URL - Elasticsearch URL
-  ### KIBANA_URL - URL to reach the Kibana API
-  ### ELASTICSEARCH_USERNAME - Username to use to connect to elasticsearch using basic auth
-  ### ELASTICSEARCH_PASSWORD - Password to use to connect to elasticsearch using basic auth
-  ### ELASTICSEARCH_TOKEN - A bearer token or ApiKey for an Authorization header, e.g. Active Directory API key.
-  insecure   = true ### TODO: use cacert_file instead of insecure - import cacert in ci/cd runtime of this module
-  url        = var.elasticsearch_url
-  kibana_url = var.kibana_url
-  username   = data.vault_generic_secret.elasticsearch_bot.data["elasticsearch_username"]
-  password   = data.vault_generic_secret.elasticsearch_bot.data["elasticsearch_password"]
-}
-
 provider "kubernetes" {
   host                   = data.aws_eks_cluster.eks_cluster.endpoint
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.eks_cluster.certificate_authority[0].data)
