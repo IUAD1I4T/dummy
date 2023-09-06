@@ -42,7 +42,7 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.0 |
+| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | 6bd7fe4829f7049b2116c34fc35b461e9f84472d |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
 
 ## Resources
@@ -83,8 +83,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_generic_secret.shared_rds_db_account_secret](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
-| [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
-| [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
+| [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster) | data source |
+| [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
