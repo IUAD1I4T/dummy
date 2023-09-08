@@ -19,7 +19,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 4.37.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.13.1 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.13.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -30,7 +30,7 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Version |
 |------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 4.37.0 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 5.13.1 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.13.0 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
@@ -42,7 +42,7 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.0 |
+| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
 
 ## Resources
@@ -83,8 +83,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_generic_secret.shared_rds_db_account_secret](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
-| [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
-| [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
+| [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster) | data source |
+| [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
