@@ -74,7 +74,7 @@ data "aws_iam_policy_document" "lambda_policy" {
       "lambda:UpdateFunctionCode"
     ]
     resources = [
-      module.lambda[0].function_arn
+      local.repository_name
     ]
   }
 }
