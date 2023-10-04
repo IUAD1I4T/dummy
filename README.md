@@ -43,7 +43,6 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_github_runner_assumed_iam_role"></a> [github\_runner\_assumed\_iam\_role](#module\_github\_runner\_assumed\_iam\_role) | terraform-aws-modules/iam/aws//modules/iam-assumable-role | v5.28.0 |
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.1.1 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
 | <a name="module_ldap_user"></a> [ldap\_user](#module\_ldap\_user) | git::https://code.rbi.tech/raiffeisen/ua-tf-ldap-user.git | v1.2.0 |
@@ -52,8 +51,6 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Type |
 |------|------|
-| [aws_iam_policy.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
-| [aws_iam_role_policy_attachment.lambda_policy_attachment](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
@@ -91,7 +88,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/eks_cluster_auth) | data source |
-| [aws_iam_policy_document.lambda_policy](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/iam_policy_document) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
@@ -101,13 +97,11 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_aws_tags"></a> [aws\_tags](#input\_aws\_tags) | Tags for AWS resources created by module | `map(string)` | `{}` | no |
 | <a name="input_business_domain_name"></a> [business\_domain\_name](#input\_business\_domain\_name) | Business domain name | `string` | n/a | yes |
 | <a name="input_certificate_authority_arn"></a> [certificate\_authority\_arn](#input\_certificate\_authority\_arn) | Private CA ARN(Shared by IT Security on org level) | `string` | `""` | no |
 | <a name="input_certificate_authority_arns_map"></a> [certificate\_authority\_arns\_map](#input\_certificate\_authority\_arns\_map) | Private CA ARNs(Shared by IT Security on org level) | `map(string)` | n/a | yes |
 | <a name="input_certificate_path"></a> [certificate\_path](#input\_certificate\_path) | A key that identifies certificate in vault secret | `string` | `"certificate"` | no |
 | <a name="input_certificate_validity_in_days"></a> [certificate\_validity\_in\_days](#input\_certificate\_validity\_in\_days) | How long certificate will be valid in days. | `number` | `395` | no |
-| <a name="input_common_aws_account_id"></a> [common\_aws\_account\_id](#input\_common\_aws\_account\_id) | AWS account id of common account | `string` | n/a | yes |
 | <a name="input_common_vault_auth_login_path"></a> [common\_vault\_auth\_login\_path](#input\_common\_vault\_auth\_login\_path) | Common Vault auth backend path | `string` | `"auth/kubernetes/login"` | no |
 | <a name="input_common_vault_jwt_path"></a> [common\_vault\_jwt\_path](#input\_common\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_common_vault_role_name"></a> [common\_vault\_role\_name](#input\_common\_vault\_role\_name) | Common Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
