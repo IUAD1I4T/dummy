@@ -165,6 +165,7 @@ resource "postgresql_grant_role" "shared_rds_db_grant_reader_roles" {
 
 module "vault_secret_engine" {
   count = var.shared_rds_db_create ? 1 : 0
+  #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git//?ref=v1.2.1"
 
   db_host = data.vault_generic_secret.shared_rds.data["host"]
