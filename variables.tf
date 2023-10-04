@@ -273,17 +273,3 @@ variable "is_lambda" {
   type        = bool
   default     = false
 }
-
-############################################################
-
-###################### AWS variables #######################
-variable "common_aws_account_id" {
-  description = "AWS account id of common account"
-  type        = string
-}
-
-variable "aws_tags" {
-  description = "Tags for AWS resources created by module"
-  type        = map(string)
-  default     = {}
-}
