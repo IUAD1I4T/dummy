@@ -15,13 +15,6 @@ resource "vault_policy" "this" {
   policy = data.vault_policy_document.this.hcl
 }
 
-resource "vault_ldap_auth_backend_user" "this" {
-  count    = var.is_lambda ? 1 : 0
-  username = "${local.tech_domain_name}-${var.service_name}-${var.environment}"
-  policies = [vault_policy.this[count.index].name]
-  backend  = var.vault_ldap_backend_path
-}
-
 # shared rds db secrets
 
 resource "vault_generic_secret" "shared_rds_db_account_secret" {

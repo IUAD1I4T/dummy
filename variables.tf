@@ -75,12 +75,6 @@ variable "vault_kubernetes_backend_path" {
   default     = "kubernetes/"
 }
 
-variable "vault_ldap_backend_path" {
-  description = "Vault LDAP backend path"
-  type        = string
-  default     = "ldap/"
-}
-
 variable "common_vault_url" {
   description = "Common Vault URL e.g. - https://vault.common.avalaunch.aval"
   type        = string
