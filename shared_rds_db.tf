@@ -162,3 +162,21 @@ resource "postgresql_grant_role" "shared_rds_db_grant_reader_roles" {
   role       = postgresql_role.shared_rds_db_readers_role[0].name
   grant_role = "pg_read_all_data"
 }
+
+module "vault_secret_engine" {
+  count = var.shared_rds_db_create ? 1 : 0
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git//?ref=v1.2.1"
+
+  db_host = data.vault_generic_secret.shared_rds.data["host"]
+  db_port = 5432
+  db_user = data.vault_generic_secret.shared_rds.data["username"]
+  db_pass = data.vault_generic_secret.shared_rds.data["password"]
+  db_name = postgresql_database.shared_rds_service_db[0].name
+
+  ## Path where database mount located
+  backend_path = "postgres"
+  ## Added like prefix to roles names e.g. var.rds_identifier-admin
+  rds_identifier = postgresql_database.shared_rds_service_db[0].name
+  ## Additional prefix, used(only if defined) to build role name e.g. var.roles_name_prefix-var.rds_identifier-admin. In Avalaunch case needed for tech-domain definition.
+  roles_name_prefix = "${var.tech_domain_name}-shared"
+}

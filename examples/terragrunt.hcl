@@ -3,7 +3,7 @@ include {
 }
 
 terraform {
-  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-crossplane.git?ref=AVALAUNCH-3700"
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-crossplane.git?ref=v2.2.1"
 }
 
 inputs = {
