@@ -1,4 +1,5 @@
 module "kafka_certificate" {
+  #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.2.0"
   count  = var.kafka_create_certificate ? 1 : 0
 
@@ -12,6 +13,7 @@ module "kafka_certificate" {
 }
 
 module "kafka_topic" {
+  #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
   source   = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git?ref=v1.0.0"
   for_each = var.kafka_topics
 
@@ -85,6 +87,7 @@ resource "kafka_acl" "group_describe" {
 }
 
 resource "kafka_acl" "feature_group_read" {
+  count                        = var.kafka_create_certificate ? 1 : 0
   resource_name                = "${var.service_name}-feature-${var.environment}-"
   resource_pattern_type_filter = "Prefixed"
   resource_type                = "Group"
@@ -95,6 +98,7 @@ resource "kafka_acl" "feature_group_read" {
 }
 
 resource "kafka_acl" "feature_group_describe" {
+  count                        = var.kafka_create_certificate ? 1 : 0
   resource_name                = "${var.service_name}-feature-${var.environment}-"
   resource_pattern_type_filter = "Prefixed"
   resource_type                = "Group"

@@ -258,3 +258,12 @@ variable "shared_rds_db_create" {
   type        = bool
   default     = false
 }
+
+#############################################################
+
+###################### Lambda ###############################
+variable "is_lambda" {
+  description = "Is this Lambda service"
+  type        = bool
+  default     = false
+}

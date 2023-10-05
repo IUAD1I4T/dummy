@@ -21,9 +21,10 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.13.1 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
-| <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.13.0 |
+| <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
+| <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4.3 |
 | <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
 
 ## Providers
@@ -32,9 +33,9 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | 5.13.1 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
-| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.13.0 |
+| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.23.0 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
-| <a name="provider_random"></a> [random](#provider\_random) | n/a |
+| <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4.3 |
 | <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
 | <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | ~> 3.8.0 |
 
@@ -44,6 +45,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|--------|---------|
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
+| <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.1 |
 
 ## Resources
 
@@ -110,6 +112,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
 | <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
 | <a name="input_github_runner"></a> [github\_runner](#input\_github\_runner) | n/a | <pre>object({<br><br>    minReplicas = optional(string, "0")<br>    maxReplicas = optional(string, "10")<br><br>    node_pool  = optional(string, "compute")<br>    toleration = optional(string, "compute")<br><br>    ## How long runner can be free(without jobs), before scaledown.<br>    scaleUpDuration = optional(string, "5m0s")<br><br>    dockerdContainerResources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "2")<br>        memory = optional(string, "3Gi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "4")<br>        memory = optional(string, "8Gi")<br>      }), {})<br><br>    }))<br><br>    resources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "100m")<br>        memory = optional(string, "512Mi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "500m")<br>        memory = optional(string, "1Gi")<br>      }), {})<br><br>    }))<br>  })</pre> | `{}` | no |
+| <a name="input_is_lambda"></a> [is\_lambda](#input\_is\_lambda) | Is this Lambda service | `bool` | `false` | no |
 | <a name="input_is_system_tests"></a> [is\_system\_tests](#input\_is\_system\_tests) | This service is system tests | `bool` | `false` | no |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |

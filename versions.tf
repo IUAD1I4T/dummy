@@ -5,9 +5,13 @@ terraform {
       source  = "hashicorp/aws"
       version = "5.13.1"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "~> 3.4.3"
+    }
     kubernetes = {
       source  = "hashicorp/kubernetes"
-      version = "~> 2.13.0"
+      version = "~> 2.23.0"
     }
     ldap = {
       source  = "trevex/ldap"
