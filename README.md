@@ -20,6 +20,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.13.1 |
+| <a name="requirement_github"></a> [github](#requirement\_github) | ~> 5.11 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -32,7 +33,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | 5.13.1 |
-| <a name="provider_github"></a> [github](#provider\_github) | n/a |
+| <a name="provider_github"></a> [github](#provider\_github) | ~> 5.11 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.23.0 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
@@ -89,7 +90,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
-| [github_repository.this](https://registry.terraform.io/providers/hashicorp/github/latest/docs/data-sources/repository) | data source |
+| [github_repository.this](https://registry.terraform.io/providers/integrations/github/latest/docs/data-sources/repository) | data source |
 | [vault_generic_secret.github_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
