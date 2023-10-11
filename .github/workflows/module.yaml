@@ -3,7 +3,7 @@ name: Terraform module checks
 
 on:
   pull_request:
-    # we run it only for PR. which targer master branch
+    # We run it only for PR, which targets the main branch.
     branches:
       - 'main'
 

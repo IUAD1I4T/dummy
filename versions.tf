@@ -29,5 +29,9 @@ terraform {
       source  = "cyrilgdn/postgresql"
       version = "1.19.0"
     }
+    github = {
+      source  = "integrations/github"
+      version = "~> 5.11"
+    }
   }
 }

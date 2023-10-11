@@ -103,7 +103,23 @@ variable "common_vault_skip_tls_verify" {
   type        = bool
   default     = false
 }
-
+variable "runner_configs" {
+  type = object({
+    memory_request           = optional(string, "512Mi")
+    memory_limit             = optional(string, "1Gi")
+    cpu_request              = optional(string, "100m")
+    dind_memory_request      = optional(string, "3Gi")
+    dind_memory_limit        = optional(string, "8Gi")
+    dind_cpu_request         = optional(string, "2")
+    nodeSelector             = optional(string, "compute")
+    toleration               = optional(string, "compute")
+    minReplicas              = optional(string, "0")
+    maxReplicas              = optional(string, "10")
+    scaleUpTriggers_duration = optional(string, "5m0s")
+  })
+  description = "Github runners configuration"
+  default     = {}
+}
 variable "github_runner" {
   type = object({
 
