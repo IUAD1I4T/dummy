@@ -120,49 +120,6 @@ variable "runner_configs" {
   description = "Github runners configuration"
   default     = {}
 }
-variable "github_runner" {
-  type = object({
-
-    minReplicas = optional(string, "0")
-    maxReplicas = optional(string, "10")
-
-    node_pool  = optional(string, "compute")
-    toleration = optional(string, "compute")
-
-    ## How long runner can be free(without jobs), before scaledown.
-    scaleUpDuration = optional(string, "5m0s")
-
-    dockerdContainerResources = optional(object({
-
-      requests = optional(object({
-        cpu    = optional(string, "2")
-        memory = optional(string, "3Gi")
-      }), {})
-
-      limits = optional(object({
-        cpu    = optional(string, "4")
-        memory = optional(string, "8Gi")
-      }), {})
-
-    }))
-
-    resources = optional(object({
-
-      requests = optional(object({
-        cpu    = optional(string, "100m")
-        memory = optional(string, "512Mi")
-      }), {})
-
-      limits = optional(object({
-        cpu    = optional(string, "500m")
-        memory = optional(string, "1Gi")
-      }), {})
-
-    }))
-  })
-
-  default = {}
-}
 
 #############################################################
 
