@@ -103,49 +103,22 @@ variable "common_vault_skip_tls_verify" {
   type        = bool
   default     = false
 }
-
-variable "github_runner" {
+variable "runner_configs" {
   type = object({
-
-    minReplicas = optional(string, "0")
-    maxReplicas = optional(string, "10")
-
-    node_pool  = optional(string, "compute")
-    toleration = optional(string, "compute")
-
-    ## How long runner can be free(without jobs), before scaledown.
-    scaleUpDuration = optional(string, "5m0s")
-
-    dockerdContainerResources = optional(object({
-
-      requests = optional(object({
-        cpu    = optional(string, "2")
-        memory = optional(string, "3Gi")
-      }), {})
-
-      limits = optional(object({
-        cpu    = optional(string, "4")
-        memory = optional(string, "8Gi")
-      }), {})
-
-    }))
-
-    resources = optional(object({
-
-      requests = optional(object({
-        cpu    = optional(string, "100m")
-        memory = optional(string, "512Mi")
-      }), {})
-
-      limits = optional(object({
-        cpu    = optional(string, "500m")
-        memory = optional(string, "1Gi")
-      }), {})
-
-    }))
+    memory_request           = optional(string, "512Mi")
+    memory_limit             = optional(string, "1Gi")
+    cpu_request              = optional(string, "100m")
+    dind_memory_request      = optional(string, "3Gi")
+    dind_memory_limit        = optional(string, "8Gi")
+    dind_cpu_request         = optional(string, "2")
+    nodeSelector             = optional(string, "compute")
+    toleration               = optional(string, "compute")
+    minReplicas              = optional(string, "0")
+    maxReplicas              = optional(string, "10")
+    scaleUpTriggers_duration = optional(string, "5m0s")
   })
-
-  default = {}
+  description = "Github runners configuration"
+  default     = {}
 }
 
 #############################################################

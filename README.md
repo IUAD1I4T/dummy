@@ -20,6 +20,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3.0 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.13.1 |
+| <a name="requirement_github"></a> [github](#requirement\_github) | ~> 5.11 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -32,8 +33,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | 5.13.1 |
+| <a name="provider_github"></a> [github](#provider\_github) | ~> 5.11 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
-| <a name="provider_kubernetes"></a> [kubernetes](#provider\_kubernetes) | ~> 2.23.0 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4.3 |
 | <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
@@ -45,6 +46,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|--------|---------|
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
+| <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | COPS-299 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.1 |
 
 ## Resources
@@ -61,8 +63,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [kafka_acl.kafka_stream](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
-| [kubernetes_manifest.action_runner_deployment](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
-| [kubernetes_manifest.action_runner_hpa](https://registry.terraform.io/providers/hashicorp/kubernetes/latest/docs/resources/manifest) | resource |
 | [postgresql_database.shared_rds_service_db](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/database) | resource |
 | [postgresql_grant.shared_rds_db_grant_all_for_admins](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_grant_all_for_postgres](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
@@ -87,6 +87,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_policy.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/policy) | resource |
 | [aws_eks_cluster.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster) | data source |
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
+| [github_repository.this](https://registry.terraform.io/providers/integrations/github/latest/docs/data-sources/repository) | data source |
+| [vault_generic_secret.github_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
@@ -101,6 +103,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_certificate_authority_arns_map"></a> [certificate\_authority\_arns\_map](#input\_certificate\_authority\_arns\_map) | Private CA ARNs(Shared by IT Security on org level) | `map(string)` | n/a | yes |
 | <a name="input_certificate_path"></a> [certificate\_path](#input\_certificate\_path) | A key that identifies certificate in vault secret | `string` | `"certificate"` | no |
 | <a name="input_certificate_validity_in_days"></a> [certificate\_validity\_in\_days](#input\_certificate\_validity\_in\_days) | How long certificate will be valid in days. | `number` | `395` | no |
+| <a name="input_cicd_role_enabled"></a> [cicd\_role\_enabled](#input\_cicd\_role\_enabled) | If set to true runner has ua-tf-aws-cicd-role SA attached to the pod | `bool` | `false` | no |
+| <a name="input_common_account_id"></a> [common\_account\_id](#input\_common\_account\_id) | Account ID where GH runners are created | `string` | `"136812256255"` | no |
 | <a name="input_common_vault_auth_login_path"></a> [common\_vault\_auth\_login\_path](#input\_common\_vault\_auth\_login\_path) | Common Vault auth backend path | `string` | `"auth/kubernetes/login"` | no |
 | <a name="input_common_vault_jwt_path"></a> [common\_vault\_jwt\_path](#input\_common\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_common_vault_role_name"></a> [common\_vault\_role\_name](#input\_common\_vault\_role\_name) | Common Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
@@ -110,8 +114,9 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
+| <a name="input_github_org"></a> [github\_org](#input\_github\_org) | (Required) Github ORG name e.g. - raiffeisen | `string` | n/a | yes |
 | <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
-| <a name="input_github_runner"></a> [github\_runner](#input\_github\_runner) | n/a | <pre>object({<br><br>    minReplicas = optional(string, "0")<br>    maxReplicas = optional(string, "10")<br><br>    node_pool  = optional(string, "compute")<br>    toleration = optional(string, "compute")<br><br>    ## How long runner can be free(without jobs), before scaledown.<br>    scaleUpDuration = optional(string, "5m0s")<br><br>    dockerdContainerResources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "2")<br>        memory = optional(string, "3Gi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "4")<br>        memory = optional(string, "8Gi")<br>      }), {})<br><br>    }))<br><br>    resources = optional(object({<br><br>      requests = optional(object({<br>        cpu    = optional(string, "100m")<br>        memory = optional(string, "512Mi")<br>      }), {})<br><br>      limits = optional(object({<br>        cpu    = optional(string, "500m")<br>        memory = optional(string, "1Gi")<br>      }), {})<br><br>    }))<br>  })</pre> | `{}` | no |
+| <a name="input_github_url"></a> [github\_url](#input\_github\_url) | (Required) Github URL e.g. - https://code.rbi.tech | `string` | n/a | yes |
 | <a name="input_is_lambda"></a> [is\_lambda](#input\_is\_lambda) | Is this Lambda service | `bool` | `false` | no |
 | <a name="input_is_system_tests"></a> [is\_system\_tests](#input\_is\_system\_tests) | This service is system tests | `bool` | `false` | no |
 | <a name="input_kafka_brokers_list"></a> [kafka\_brokers\_list](#input\_kafka\_brokers\_list) | Name of MSK cluster which service will use | `list(string)` | n/a | yes |
@@ -121,10 +126,12 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
+| <a name="input_runner_configs"></a> [runner\_configs](#input\_runner\_configs) | Github runners configuration | <pre>object({<br>    memory_request           = optional(string, "512Mi")<br>    memory_limit             = optional(string, "1Gi")<br>    cpu_request              = optional(string, "100m")<br>    dind_memory_request      = optional(string, "3Gi")<br>    dind_memory_limit        = optional(string, "8Gi")<br>    dind_cpu_request         = optional(string, "2")<br>    nodeSelector             = optional(string, "compute")<br>    toleration               = optional(string, "compute")<br>    minReplicas              = optional(string, "0")<br>    maxReplicas              = optional(string, "10")<br>    scaleUpTriggers_duration = optional(string, "5m0s")<br>  })</pre> | `{}` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
 | <a name="input_shared_rds_db_accounts"></a> [shared\_rds\_db\_accounts](#input\_shared\_rds\_db\_accounts) | Shared RDS accounts definitions | <pre>map(object({<br>    role   = optional(string, "reader")<br>    tables = optional(map(any))<br>  }))</pre> | `{}` | no |
 | <a name="input_shared_rds_db_create"></a> [shared\_rds\_db\_create](#input\_shared\_rds\_db\_create) | Is shared RDS should be created | `bool` | `false` | no |
 | <a name="input_tech_domain_name"></a> [tech\_domain\_name](#input\_tech\_domain\_name) | Technical domain name | `string` | n/a | yes |
+| <a name="input_use_service_account"></a> [use\_service\_account](#input\_use\_service\_account) | Whether a runner should have service account attached | `bool` | `false` | no |
 | <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-common/login"` | no |
 | <a name="input_vault_jwt_path"></a> [vault\_jwt\_path](#input\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_vault_kubernetes_backend_path"></a> [vault\_kubernetes\_backend\_path](#input\_vault\_kubernetes\_backend\_path) | Vault Kubernetes backend path | `string` | `"kubernetes/"` | no |
