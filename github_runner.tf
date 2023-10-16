@@ -3,7 +3,7 @@ module "runners" {
   source                         = "git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners?ref=v2.0.2"
   gh_team                        = "ua-${var.tech_domain_name}"
   source_repository              = local.repository_name
-  source_repository_id           = data.github_repository.this.id
+  source_repository_id           = data.github_repository.this.repo_id
   runner_configs                 = var.runner_configs
   use_service_account            = var.use_service_account
   common_account_id              = var.common_account_id
