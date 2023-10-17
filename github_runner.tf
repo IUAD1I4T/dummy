@@ -1,6 +1,6 @@
 module "runners" {
   count                          = var.is_system_tests && var.environment != "prod" ? 1 : 0
-  source                         = "git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners?ref=v2.0.2"
+  source                         = "git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners?ref=v2.0.3"
   gh_team                        = "ua-${var.tech_domain_name}"
   source_repository              = local.repository_name
   source_repository_id           = data.github_repository.this.repo_id
@@ -11,6 +11,7 @@ module "runners" {
   github_action_runner_namespace = local.namespace
   is_system_tests                = var.is_system_tests
   environment                    = var.environment
+  metrics_type                   = var.metrics_type
 }
 
 variable "use_service_account" {
