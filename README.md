@@ -46,7 +46,7 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|--------|---------|
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.0 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.0.0 |
-| <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.0.2 |
+| <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.0.3 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.1 |
 
 ## Resources
@@ -124,6 +124,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
+| <a name="input_metrics_type"></a> [metrics\_type](#input\_metrics\_type) | Metric type for HorizontalRunnerAutoscaler | `string` | `"TotalNumberOfQueuedAndInProgressWorkflowRuns"` | no |
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_runner_configs"></a> [runner\_configs](#input\_runner\_configs) | Github runners configuration | <pre>object({<br>    memory_request           = optional(string, "512Mi")<br>    memory_limit             = optional(string, "1Gi")<br>    cpu_request              = optional(string, "100m")<br>    dind_memory_request      = optional(string, "3Gi")<br>    dind_memory_limit        = optional(string, "8Gi")<br>    dind_cpu_request         = optional(string, "2")<br>    nodeSelector             = optional(string, "compute")<br>    toleration               = optional(string, "compute")<br>    minReplicas              = optional(string, "0")<br>    maxReplicas              = optional(string, "10")<br>    scaleUpTriggers_duration = optional(string, "5m0s")<br>  })</pre> | `{}` | no |

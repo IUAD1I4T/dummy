@@ -215,6 +215,12 @@ variable "eks_cluster_name" {
   description = "Kubernetes cluster name to get configuration credentials for kubernetes provider"
 }
 
+variable "metrics_type" {
+  type        = string
+  description = "Metric type for HorizontalRunnerAutoscaler"
+  default     = "TotalNumberOfQueuedAndInProgressWorkflowRuns"
+}
+
 #############################################################
 
 variable "shared_rds_db_accounts" {
