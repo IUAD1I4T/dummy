@@ -5,6 +5,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [3.0.5] - 2023-11-20
+### Fix
+* Bump module that creates GH runners - fix issue of the first run
+
 ## [3.0.4] - 2023-10-17
 ### Fix
 * Use new module version for runner that can trigger runners creation not from webhooks
