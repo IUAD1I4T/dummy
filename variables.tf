@@ -15,7 +15,6 @@ variable "is_system_tests" {
   type        = bool
   default     = false
 }
-
 variable "tech_domain_name" {
   description = "Technical domain name"
   type        = string
@@ -245,4 +244,41 @@ variable "is_lambda" {
   description = "Is this Lambda service"
   type        = bool
   default     = false
+}
+
+#############################################################
+
+###################### Microfrontend ###############################
+variable "is_microfrontend" {
+  description = "Is this a microfrontend?"
+  type        = bool
+  default     = false
+}
+variable "microfrontend_kong_s3_bucket_arn" {
+  description = "Kong s3 bucket arn where microfrontends will be pushed"
+  type        = string
+  default     = ""
+}
+
+variable "microfrontend_kong_s3_bucket_basepath" {
+  description = "Base path in s3 buck for microfrontends"
+  type        = string
+  default     = ""
+}
+
+variable "microfrontend_s3_kms_key_arn" {
+  description = "Arn of KMS key with which kong s3 encrypted"
+  type        = string
+  default     = ""
+}
+variable "microfrontend_github_runner_aws_acc_id" {
+  description = "Id of account where github runner deployed "
+  type        = string
+  default     = ""
+}
+
+variable "aws_tags" {
+  description = "Tags for AWS resources created by module"
+  type        = map(string)
+  default     = {}
 }
