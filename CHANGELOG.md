@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.0] - 2023-11-01
+### Added
+* Conditional creation of iam role for microfrontends
+
 ## [3.0.7] - 2023-11-28
 ### Fix
 * Kafka module updated to 1.1.0 - Kafka resources creation order fix
@@ -15,7 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [3.0.5] - 2023-11-20
 ### Fix
 * Bump module that creates GH runners - fix issue of the first run
-
+  
 ## [3.0.4] - 2023-10-17
 ### Fix
 * Use new module version for runner that can trigger runners creation not from webhooks

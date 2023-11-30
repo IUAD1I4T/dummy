@@ -13,6 +13,13 @@ inputs = {
   service_name        = "example"
   tech_domain_name    = "example-domain"
 
+  ## If you want create microfrontend service 
+  # is_microfrontend = "true"
+  # microfrontend_kong_s3_bucket_arn = "arn:aws:s3:::kong-dev-731824765966-mfrontends"
+  # microfrontend_s3_kms_key_arn = "arn:aws:kms:eu-central-1:597232034831:key/6fb5fc82-90fa-47f2-aba2-13c342852ba8"
+  # microfrontend_github_runner_aws_acc_id = "136812256255"
+  # microfrontend_kong_s3_bucket_basepath = "ufo/apps/packages"
+
   ## Kafka brokers list
   kafka_brokers_list = ["b-1.avalaunch-dev-eu-ce.nm26ce.c6.kafka.eu-central-1.amazonaws.com:9094"]
 
