@@ -53,7 +53,7 @@ variable "vault_role_name" {
 variable "vault_auth_login_path" {
   description = "Vault auth backend path"
   type        = string
-  default     = "auth/kubernetes-common/login"
+  default     = "auth/kubernetes-shared/login"
 }
 
 variable "vault_jwt_path" {
