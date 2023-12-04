@@ -8,12 +8,12 @@ locals {
   ## This part depends on service-global tf module, any changes should be made in both modules together.
   iam_role_name_suffix      = "runner"
   iam_role_name_limit       = 63
-  repository_id_size        = length("-${data.github_repository.this.repo_id}")
+  repository_id_size        = length("-${coalesce(data.github_repository.this.repo_id, "mock_id")}")
   iam_role_name_suffix_size = length("-${local.iam_role_name_suffix}")
 
   ## Used for iam role name, limited because IAM role name should be less then 64 symbols
   truncated_repo_name_common = substr(local.repository_name, 0, local.iam_role_name_limit - local.repository_id_size - local.iam_role_name_suffix_size)
-  iam_role_name_common       = "${local.truncated_repo_name_common}-${data.github_repository.this.repo_id}-${local.iam_role_name_suffix}"
+  iam_role_name_common       = "${local.truncated_repo_name_common}-${coalesce(data.github_repository.this.repo_id, "mock_id")}-${local.iam_role_name_suffix}"
   ###############
 
   environment_size = length("-${var.environment}")
@@ -21,7 +21,7 @@ locals {
   truncated_repo_name = substr(local.repository_name, 0, local.iam_role_name_limit - local.repository_id_size - local.environment_size - local.iam_role_name_suffix_size)
 
   ## CI for microfrontends depends on this name, if you change this pattern, please make same changes in CI
-  iam_role_name = "${local.truncated_repo_name}-${data.github_repository.this.repo_id}-${var.environment}-${local.iam_role_name_suffix}"
+  iam_role_name = "${local.truncated_repo_name}-${coalesce(data.github_repository.this.repo_id, "mock_id")}-${var.environment}-${local.iam_role_name_suffix}"
 
   ## Because "read" and "write" acls needs "describe" we delete duplicated describes acls to prevent deletion issues. 
   describe_to_topic_mapping = merge(

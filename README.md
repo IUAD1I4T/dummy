@@ -141,7 +141,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_shared_rds_db_create"></a> [shared\_rds\_db\_create](#input\_shared\_rds\_db\_create) | Is shared RDS should be created | `bool` | `false` | no |
 | <a name="input_tech_domain_name"></a> [tech\_domain\_name](#input\_tech\_domain\_name) | Technical domain name | `string` | n/a | yes |
 | <a name="input_use_service_account"></a> [use\_service\_account](#input\_use\_service\_account) | Whether a runner should have service account attached | `bool` | `false` | no |
-| <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-common/login"` | no |
+| <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-shared/login"` | no |
 | <a name="input_vault_jwt_path"></a> [vault\_jwt\_path](#input\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_vault_kubernetes_backend_path"></a> [vault\_kubernetes\_backend\_path](#input\_vault\_kubernetes\_backend\_path) | Vault Kubernetes backend path | `string` | `"kubernetes/"` | no |
 | <a name="input_vault_role_name"></a> [vault\_role\_name](#input\_vault\_role\_name) | Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
