@@ -17,6 +17,7 @@ resource "vault_policy" "this" {
 
 # shared rds db secrets
 
+#secrets for additional accounts (accounts for external services access to DB in shared RDS) 
 resource "vault_generic_secret" "shared_rds_db_account_secret" {
   for_each = var.shared_rds_db_create ? var.shared_rds_db_accounts : {}
   path     = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${local.shared_rds_db_name}/shared-rds-accounts/${each.key}"
@@ -32,9 +33,25 @@ resource "vault_generic_secret" "shared_rds_db_account_secret" {
 EOT
 }
 
+#service secret for DB access
 resource "vault_generic_secret" "service_account_secret" {
   count = var.shared_rds_db_create ? 1 : 0
   path  = "secret/service-internal-secrets/${var.environment}/${var.tech_domain_name}/${local.shared_rds_db_name}/shared-rds"
+
+  data_json = <<EOT
+{
+  "port":   "5432",
+  "endpoint": "${local.shared_rds_endpoint}",
+  "db_name": "${local.shared_rds_db_name}",
+  "username": "${local.shared_rds_db_name}",
+  "password": "${random_password.shared_rds_db_service_role_password[0].result}"
+}
+EOT
+}
+
+resource "vault_generic_secret" "service_db_access_secret" {
+  count = var.shared_rds_db_create ? 1 : 0
+  path  = "secret/db/${var.environment}/${var.tech_domain_name}/${local.shared_rds_db_name}/shared-rds"
 
   data_json = <<EOT
 {
