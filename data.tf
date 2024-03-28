@@ -12,7 +12,7 @@ data "vault_policy_document" "this" {
 
   ## Access to postgres secrets. Must be removed after db.avalaunch.aval decommission.
   rule {
-    path         = "secret/db/${var.environment}/${var.service_name}/*"
+    path         = "secret/db/${var.environment}/${local.tech_domain_name}/${var.service_name}/*"
     capabilities = ["read"]
   }
 
