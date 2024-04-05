@@ -82,7 +82,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [postgresql_role.shared_rds_db_service_role](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/role) | resource |
 | [random_password.shared_rds_db_account_password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
 | [random_password.shared_rds_db_service_role_password](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
-| [vault_generic_secret.service_account_secret](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) | resource |
 | [vault_generic_secret.service_db_access_secret](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) | resource |
 | [vault_generic_secret.shared_rds_db_account_secret](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/generic_secret) | resource |
 | [vault_kubernetes_auth_backend_role.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/resources/kubernetes_auth_backend_role) | resource |
