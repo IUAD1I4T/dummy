@@ -180,4 +180,7 @@ module "vault_secret_engine" {
   rds_identifier = postgresql_database.shared_rds_service_db[0].name
   ## Additional prefix, used(only if defined) to build role name e.g. var.roles_name_prefix-var.rds_identifier-admin. In Avalaunch case needed for tech-domain definition.
   roles_name_prefix = "${var.tech_domain_name}-shared-${var.environment}"
+
+  max_connection_lifetime = var.shared_rds_vault_secret_engine_ttl
+
 }

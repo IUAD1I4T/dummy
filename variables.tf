@@ -237,6 +237,12 @@ variable "shared_rds_db_create" {
   default     = false
 }
 
+variable "shared_rds_vault_secret_engine_ttl" {
+  type        = number
+  description = "The maximum number of seconds to keep a connection alive for"
+  default     = 7200
+}
+
 #############################################################
 
 ###################### Lambda ###############################

@@ -139,6 +139,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
 | <a name="input_shared_rds_db_accounts"></a> [shared\_rds\_db\_accounts](#input\_shared\_rds\_db\_accounts) | Shared RDS accounts definitions | <pre>map(object({<br>    role   = optional(string, "reader")<br>    tables = optional(map(any))<br>  }))</pre> | `{}` | no |
 | <a name="input_shared_rds_db_create"></a> [shared\_rds\_db\_create](#input\_shared\_rds\_db\_create) | Is shared RDS should be created | `bool` | `false` | no |
+| <a name="input_shared_rds_vault_secret_engine_ttl"></a> [shared\_rds\_vault\_secret\_engine\_ttl](#input\_shared\_rds\_vault\_secret\_engine\_ttl) | The maximum number of seconds to keep a connection alive for | `number` | `7200` | no |
 | <a name="input_tech_domain_name"></a> [tech\_domain\_name](#input\_tech\_domain\_name) | Technical domain name | `string` | n/a | yes |
 | <a name="input_use_service_account"></a> [use\_service\_account](#input\_use\_service\_account) | Whether a runner should have service account attached | `bool` | `false` | no |
 | <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-shared/login"` | no |
