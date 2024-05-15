@@ -185,12 +185,6 @@ variable "certificate_validity_in_days" {
   default     = 395
 }
 
-variable "certificate_authority_arn" {
-  type        = string
-  description = "Private CA ARN(Shared by IT Security on org level)"
-  default     = ""
-}
-
 variable "certificate_authority_arns_map" {
   type        = map(string)
   description = "Private CA ARNs(Shared by IT Security on org level)"

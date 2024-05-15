@@ -45,7 +45,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_iam"></a> [iam](#module\_iam) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-iam.git//modules/assumable_role//. | v5.4.1 |
-| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.1 |
+| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.2 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
 | <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.2.0 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.2 |
@@ -102,7 +102,6 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|-------------|------|---------|:--------:|
 | <a name="input_aws_tags"></a> [aws\_tags](#input\_aws\_tags) | Tags for AWS resources created by module | `map(string)` | `{}` | no |
 | <a name="input_business_domain_name"></a> [business\_domain\_name](#input\_business\_domain\_name) | Business domain name | `string` | n/a | yes |
-| <a name="input_certificate_authority_arn"></a> [certificate\_authority\_arn](#input\_certificate\_authority\_arn) | Private CA ARN(Shared by IT Security on org level) | `string` | `""` | no |
 | <a name="input_certificate_authority_arns_map"></a> [certificate\_authority\_arns\_map](#input\_certificate\_authority\_arns\_map) | Private CA ARNs(Shared by IT Security on org level) | `map(string)` | n/a | yes |
 | <a name="input_certificate_path"></a> [certificate\_path](#input\_certificate\_path) | A key that identifies certificate in vault secret | `string` | `"certificate"` | no |
 | <a name="input_certificate_validity_in_days"></a> [certificate\_validity\_in\_days](#input\_certificate\_validity\_in\_days) | How long certificate will be valid in days. | `number` | `395` | no |

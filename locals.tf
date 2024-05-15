@@ -28,7 +28,7 @@ locals {
     { for topic in var.read_topics : "${topic}-describe" => topic },
   { for topic in var.write_topics : "${topic}-describe" => topic })
 
-  pca_arn = coalesce(var.certificate_authority_arn, var.certificate_authority_arns_map[var.environment])
+  pca_arn = var.certificate_authority_arns_map[var.environment]
 
   shared_rds_db_account_roles = distinct(flatten([
     for i, account in var.shared_rds_db_accounts : {
