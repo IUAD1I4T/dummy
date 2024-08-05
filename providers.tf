@@ -97,3 +97,8 @@ provider "postgresql" {
   connect_timeout = 15
   superuser       = "false"
 }
+
+provider "sentry" {
+  token    = data.vault_generic_secret.sentry.data["token"]
+  base_url = data.vault_generic_secret.sentry.data["base_url"]
+}

@@ -108,3 +108,8 @@ data "aws_iam_policy_document" "microfrontend_github_runner_policy" {
     ]
   }
 }
+
+data "vault_generic_secret" "sentry" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/global/sentry"
+}

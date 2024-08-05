@@ -33,5 +33,9 @@ terraform {
       source  = "integrations/github"
       version = "~> 5.11"
     }
+    sentry = {
+      source  = "jianyuan/sentry"
+      version = ">= 0.13.1"
+    }
   }
 }

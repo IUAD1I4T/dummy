@@ -282,3 +282,22 @@ variable "aws_tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "sentry_projects" {
+  type = list(object({
+    name              = string
+    platform          = string
+    default_key       = optional(bool, true)
+    default_rules     = optional(bool, true)
+    digests_max_delay = optional(number, 1800)
+    digests_min_delay = optional(number, 300)
+    resolve_age       = optional(number, 720)
+  }))
+  default     = []
+  description = "Varieble for create sentry projects"
+}
+variable "sentry_create_projects" {
+  description = "Create projects in Sentry"
+  type        = bool
+  default     = false
+}

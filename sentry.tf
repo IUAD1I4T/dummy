@@ -1,0 +1,8 @@
+module "sentry" {
+  count           = var.sentry_create_projects ? 1 : 0
+  source          = "git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git?ref=v1.2.1"
+  environment     = var.environment
+  domain          = var.domain
+  tech_domain     = var.tech_domain
+  sentry_projects = var.sentry_projects
+}
