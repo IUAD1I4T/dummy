@@ -27,6 +27,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
 | <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
+| <a name="requirement_vault"></a> [vault](#requirement\_vault) | >= 3.8.0 |
 
 ## Providers
 
@@ -37,8 +38,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4 |
-| <a name="provider_vault"></a> [vault](#provider\_vault) | n/a |
-| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | n/a |
+| <a name="provider_vault"></a> [vault](#provider\_vault) | >= 3.8.0 |
+| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | >= 3.8.0 |
 
 ## Modules
 
@@ -48,7 +49,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.2 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
 | <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.2.0 |
-| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.2.1 |
+| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | AVALAUNCH-5362-5 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.2 |
 
 ## Resources
