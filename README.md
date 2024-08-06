@@ -27,7 +27,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
 | <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
-| <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
 
 ## Providers
 
@@ -38,8 +37,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4 |
-| <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
-| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | ~> 3.8.0 |
+| <a name="provider_vault"></a> [vault](#provider\_vault) | n/a |
+| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | n/a |
 
 ## Modules
 
