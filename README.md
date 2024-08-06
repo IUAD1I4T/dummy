@@ -26,7 +26,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
-| <a name="requirement_vault"></a> [vault](#requirement\_vault) | ~> 3.8.0 |
+| <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
+| <a name="requirement_vault"></a> [vault](#requirement\_vault) | >= 3.8.0 |
 
 ## Providers
 
@@ -37,8 +38,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4 |
-| <a name="provider_vault"></a> [vault](#provider\_vault) | ~> 3.8.0 |
-| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | ~> 3.8.0 |
+| <a name="provider_vault"></a> [vault](#provider\_vault) | >= 3.8.0 |
+| <a name="provider_vault.common"></a> [vault.common](#provider\_vault.common) | >= 3.8.0 |
 
 ## Modules
 
@@ -48,6 +49,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.2 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
 | <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.2.0 |
+| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.2.2 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.2 |
 
 ## Resources
@@ -93,6 +95,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | [vault_generic_secret.github_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
+| [vault_generic_secret.sentry](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.shared_rds](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_policy_document.this](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/policy_document) | data source |
 
@@ -135,6 +138,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_runner_configs"></a> [runner\_configs](#input\_runner\_configs) | Github runners configuration | <pre>object({<br>    memory_request           = optional(string, "512Mi")<br>    memory_limit             = optional(string, "1Gi")<br>    cpu_request              = optional(string, "100m")<br>    dind_memory_request      = optional(string, "3Gi")<br>    dind_memory_limit        = optional(string, "8Gi")<br>    dind_cpu_request         = optional(string, "2")<br>    nodeSelector             = optional(string, "compute")<br>    toleration               = optional(string, "compute")<br>    minReplicas              = optional(string, "0")<br>    maxReplicas              = optional(string, "10")<br>    scaleUpTriggers_duration = optional(string, "5m0s")<br>  })</pre> | `{}` | no |
+| <a name="input_sentry_create_projects"></a> [sentry\_create\_projects](#input\_sentry\_create\_projects) | Create projects in Sentry | `bool` | `false` | no |
+| <a name="input_sentry_projects"></a> [sentry\_projects](#input\_sentry\_projects) | Varieble for create sentry projects | <pre>list(object({<br>    name              = string<br>    platform          = string<br>    default_key       = optional(bool, true)<br>    default_rules     = optional(bool, true)<br>    digests_max_delay = optional(number, 1800)<br>    digests_min_delay = optional(number, 300)<br>    resolve_age       = optional(number, 720)<br>  }))</pre> | `[]` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
 | <a name="input_shared_rds_db_accounts"></a> [shared\_rds\_db\_accounts](#input\_shared\_rds\_db\_accounts) | Shared RDS accounts definitions | <pre>map(object({<br>    role   = optional(string, "reader")<br>    tables = optional(map(any))<br>  }))</pre> | `{}` | no |
 | <a name="input_shared_rds_db_create"></a> [shared\_rds\_db\_create](#input\_shared\_rds\_db\_create) | Is shared RDS should be created | `bool` | `false` | no |

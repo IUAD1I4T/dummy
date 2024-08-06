@@ -19,7 +19,7 @@ terraform {
     }
     vault = {
       source  = "hashicorp/vault"
-      version = "~> 3.8.0"
+      version = ">= 3.8.0"
     }
     kafka = {
       source  = "Mongey/kafka"
@@ -32,6 +32,10 @@ terraform {
     github = {
       source  = "integrations/github"
       version = "~> 5.11"
+    }
+    sentry = {
+      source  = "jianyuan/sentry"
+      version = ">= 0.13.1"
     }
   }
 }
