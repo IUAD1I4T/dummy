@@ -128,6 +128,18 @@ variable "ldap_url" {
   type        = string
   default     = "ldaps://aws-ldaps.its.rbua:636"
 }
+
+variable "ldap_port" {
+  type        = string
+  description = "LDAP server port for provider."
+  default     = "636"
+}
+
+variable "ldap_tls" {
+  type        = bool
+  description = "Use or no TLS when connection to LDAP server from provider."
+  default     = true
+}
 #############################################################
 
 ###################### Kafka ################################
@@ -295,9 +307,4 @@ variable "sentry_projects" {
   }))
   default     = []
   description = "Varieble for create sentry projects"
-}
-variable "sentry_create_projects" {
-  description = "Create projects in Sentry"
-  type        = bool
-  default     = false
 }

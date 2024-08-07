@@ -81,6 +81,16 @@ provider "ldap" {
   bind_password = data.vault_generic_secret.ldap.data["ldap_manager_password"]
 }
 
+provider "ldap-groups" {
+  alias = "groups"
+
+  host          = data.vault_generic_secret.ldap.data["ldap_host"]
+  port          = var.ldap_port
+  tls           = var.ldap_tls
+  bind_user     = data.vault_generic_secret.ldap.data["ldap_manager_dn"]
+  bind_password = data.vault_generic_secret.ldap.data["ldap_manager_password"]
+}
+
 provider "kubernetes" {
   host                   = data.aws_eks_cluster.eks_cluster.endpoint
   cluster_ca_certificate = base64decode(data.aws_eks_cluster.eks_cluster.certificate_authority[0].data)

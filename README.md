@@ -24,6 +24,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
+| <a name="requirement_ldap-groups"></a> [ldap-groups](#requirement\_ldap-groups) | >= 0.8 |
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
 | <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
@@ -49,7 +50,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.2.2 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
 | <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.2.0 |
-| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.2.2 |
+| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.2.3 |
 | <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.2 |
 
 ## Resources
@@ -129,6 +130,8 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_kafka_create_certificate"></a> [kafka\_create\_certificate](#input\_kafka\_create\_certificate) | Switch for kafka certificate creation | `bool` | `false` | no |
 | <a name="input_kafka_stream_enabled"></a> [kafka\_stream\_enabled](#input\_kafka\_stream\_enabled) | Enable kafka stream permissions for the service | `bool` | `false` | no |
 | <a name="input_kafka_topics"></a> [kafka\_topics](#input\_kafka\_topics) | Topics definitions, include acls management | <pre>map(object({<br>    replication_factor = optional(string, "2")<br>    partitions_count   = optional(string, "6")<br><br>    config = optional(map(any))<br><br>    producers = optional(list(string), [])<br>    consumers = optional(list(string), [])<br>  }))</pre> | n/a | yes |
+| <a name="input_ldap_port"></a> [ldap\_port](#input\_ldap\_port) | LDAP server port for provider. | `string` | `"636"` | no |
+| <a name="input_ldap_tls"></a> [ldap\_tls](#input\_ldap\_tls) | Use or no TLS when connection to LDAP server from provider. | `bool` | `true` | no |
 | <a name="input_ldap_url"></a> [ldap\_url](#input\_ldap\_url) | Environment | `string` | `"ldaps://aws-ldaps.its.rbua:636"` | no |
 | <a name="input_metrics_type"></a> [metrics\_type](#input\_metrics\_type) | Metric type for HorizontalRunnerAutoscaler | `string` | `"TotalNumberOfQueuedAndInProgressWorkflowRuns"` | no |
 | <a name="input_microfrontend_github_runner_aws_acc_id"></a> [microfrontend\_github\_runner\_aws\_acc\_id](#input\_microfrontend\_github\_runner\_aws\_acc\_id) | Id of account where github runner deployed | `string` | `""` | no |
@@ -138,7 +141,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"key"` | no |
 | <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_runner_configs"></a> [runner\_configs](#input\_runner\_configs) | Github runners configuration | <pre>object({<br>    memory_request           = optional(string, "512Mi")<br>    memory_limit             = optional(string, "1Gi")<br>    cpu_request              = optional(string, "100m")<br>    dind_memory_request      = optional(string, "3Gi")<br>    dind_memory_limit        = optional(string, "8Gi")<br>    dind_cpu_request         = optional(string, "2")<br>    nodeSelector             = optional(string, "compute")<br>    toleration               = optional(string, "compute")<br>    minReplicas              = optional(string, "0")<br>    maxReplicas              = optional(string, "10")<br>    scaleUpTriggers_duration = optional(string, "5m0s")<br>  })</pre> | `{}` | no |
-| <a name="input_sentry_create_projects"></a> [sentry\_create\_projects](#input\_sentry\_create\_projects) | Create projects in Sentry | `bool` | `false` | no |
 | <a name="input_sentry_projects"></a> [sentry\_projects](#input\_sentry\_projects) | Varieble for create sentry projects | <pre>list(object({<br>    name              = string<br>    platform          = string<br>    default_key       = optional(bool, true)<br>    default_rules     = optional(bool, true)<br>    digests_max_delay = optional(number, 1800)<br>    digests_min_delay = optional(number, 300)<br>    resolve_age       = optional(number, 720)<br>  }))</pre> | `[]` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
 | <a name="input_shared_rds_db_accounts"></a> [shared\_rds\_db\_accounts](#input\_shared\_rds\_db\_accounts) | Shared RDS accounts definitions | <pre>map(object({<br>    role   = optional(string, "reader")<br>    tables = optional(map(any))<br>  }))</pre> | `{}` | no |
