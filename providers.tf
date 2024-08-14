@@ -82,8 +82,6 @@ provider "ldap" {
 }
 
 provider "ldap-groups" {
-  alias = "groups"
-
   host          = data.vault_generic_secret.ldap.data["ldap_host"]
   port          = var.ldap_port
   tls           = var.ldap_tls
