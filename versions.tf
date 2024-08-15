@@ -18,9 +18,8 @@ terraform {
       version = "0.5.4"
     }
     ldap-groups = {
-      source                = "Ouest-France/ldap"
-      version               = ">= 0.8"
-      configuration_aliases = [ldap-groups.groups]
+      source  = "Ouest-France/ldap"
+      version = ">= 0.8"
     }
     vault = {
       source  = "hashicorp/vault"
