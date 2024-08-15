@@ -9,11 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [3.5.4] - 2024-08-14
 ### Fixed
-* disabled sentry module
+* disabled sentry module 
 
 ## [3.5.3] - 2024-08-14
 ### Fixed
-* Update providers for sentry so that destroy does not fail
+* Module ua-tf-kafka-certificates version bumped
 
 ## [3.5.2] - 2024-08-13
 ### Fixed
