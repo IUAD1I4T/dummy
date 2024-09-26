@@ -1,5 +1,5 @@
 module "getport-service" {
-  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-cloudops-getport.git//entities?ref=v2.3.0"
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-aws-cloudops-getport.git//entities?ref=v2.3.1"
   entity = {
     "service" = {
       blueprint  = "service"

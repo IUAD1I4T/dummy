@@ -47,7 +47,7 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_getport-service"></a> [getport-service](#module\_getport-service) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-cloudops-getport.git//entities | v2.3.0 |
+| <a name="module_getport-service"></a> [getport-service](#module\_getport-service) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-cloudops-getport.git//entities | v2.3.1 |
 | <a name="module_iam"></a> [iam](#module\_iam) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-iam.git//modules/assumable_role//. | v5.4.1 |
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.3.3 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
