@@ -25,6 +25,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_ldap-groups"></a> [ldap-groups](#requirement\_ldap-groups) | >= 0.8 |
+| <a name="requirement_port"></a> [port](#requirement\_port) | ~> 2.0.0 |
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
 | <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
@@ -46,6 +47,7 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Source | Version |
 |------|--------|---------|
+| <a name="module_getport-service"></a> [getport-service](#module\_getport-service) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-cloudops-getport.git//entities | v2.3.0 |
 | <a name="module_iam"></a> [iam](#module\_iam) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-iam.git//modules/assumable_role//. | v5.4.1 |
 | <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.3.3 |
 | <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
@@ -93,6 +95,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
 | [aws_iam_policy_document.microfrontend_github_runner_policy](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/iam_policy_document) | data source |
 | [github_repository.this](https://registry.terraform.io/providers/integrations/github/latest/docs/data-sources/repository) | data source |
+| [vault_generic_secret.getport](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.github_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |

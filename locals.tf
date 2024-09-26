@@ -1,9 +1,9 @@
 locals {
-  common_name = "${var.service_name}-${var.environment}"
-
-  tech_domain_name = var.external_service ? "external" : var.tech_domain_name
-  repository_name  = "ua-${var.tech_domain_name}-${var.service_name}"
-  namespace        = "${var.tech_domain_name}-${var.environment}"
+  common_name          = "${var.service_name}-${var.environment}"
+  getport_service_name = "${var.service_name}-${var.tech_domain_name}-${var.environment}"
+  tech_domain_name     = var.external_service ? "external" : var.tech_domain_name
+  repository_name      = "ua-${var.tech_domain_name}-${var.service_name}"
+  namespace            = "${var.tech_domain_name}-${var.environment}"
 
   ## This part depends on service-global tf module, any changes should be made in both modules together.
   iam_role_name_suffix      = "runner"

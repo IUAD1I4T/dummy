@@ -113,3 +113,8 @@ data "vault_generic_secret" "sentry" {
   provider = vault.common
   path     = "secret/domain-provisioning/global/sentry"
 }
+
+data "vault_generic_secret" "getport" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/global/getport"
+}
