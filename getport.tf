@@ -12,7 +12,7 @@ module "getport-service" {
       }
       relations = {
         single_relations = {
-          "tech_domain" = var.tech_domain_name
+          "tech_domain" = local.getport_tech_domain_name
 
         }
       }
