@@ -205,13 +205,13 @@ variable "certificate_authority_arns_map" {
 variable "certificate_path" {
   description = "A key that identifies certificate in vault secret"
   type        = string
-  default     = "certificate"
+  default     = "client_cert_pem"
 }
 
 variable "private_key_path" {
   description = "A key that identifies private key in vault secret"
   type        = string
-  default     = "key"
+  default     = "client_key_pem"
 }
 #############################################################
 
