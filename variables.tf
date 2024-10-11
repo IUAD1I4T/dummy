@@ -308,3 +308,15 @@ variable "sentry_projects" {
   default     = []
   description = "Varieble for create sentry projects"
 }
+
+variable "country_code" {
+  type        = string
+  description = "The code of country"
+  default     = "ua"
+}
+
+variable "v1_provisioning_compatibility" {
+  type        = bool
+  description = "Save compatibility with v1 provisioner (Non DP/SP)."
+  default     = false
+}

@@ -2,7 +2,7 @@
 ## Must be deleted after full migration from old provisioner!
 
 resource "kafka_acl" "describe" {
-  for_each = local.describe_to_topic_mapping
+  for_each = var.v1_provisioning_compatibility ? local.describe_to_topic_mapping : {}
 
   resource_name       = each.value
   resource_type       = "Topic"
@@ -13,7 +13,7 @@ resource "kafka_acl" "describe" {
 }
 
 resource "kafka_acl" "read" {
-  for_each = toset(var.read_topics)
+  for_each = var.v1_provisioning_compatibility ? toset(var.read_topics) : []
 
   resource_name       = each.value
   resource_type       = "Topic"
@@ -24,7 +24,7 @@ resource "kafka_acl" "read" {
 }
 
 resource "kafka_acl" "write" {
-  for_each = toset(var.write_topics)
+  for_each = var.v1_provisioning_compatibility ? toset(var.write_topics) : []
 
   resource_name       = each.value
   resource_type       = "Topic"

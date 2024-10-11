@@ -119,6 +119,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_common_vault_skip_tls_verify"></a> [common\_vault\_skip\_tls\_verify](#input\_common\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
 | <a name="input_common_vault_url"></a> [common\_vault\_url](#input\_common\_vault\_url) | Common Vault URL e.g. - https://vault.common.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
+| <a name="input_country_code"></a> [country\_code](#input\_country\_code) | The code of country | `string` | `"ua"` | no |
 | <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
@@ -150,6 +151,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_shared_rds_vault_secret_engine_ttl"></a> [shared\_rds\_vault\_secret\_engine\_ttl](#input\_shared\_rds\_vault\_secret\_engine\_ttl) | The maximum number of seconds to keep a connection alive for | `number` | `7200` | no |
 | <a name="input_tech_domain_name"></a> [tech\_domain\_name](#input\_tech\_domain\_name) | Technical domain name | `string` | n/a | yes |
 | <a name="input_use_service_account"></a> [use\_service\_account](#input\_use\_service\_account) | Whether a runner should have service account attached | `bool` | `false` | no |
+| <a name="input_v1_provisioning_compatibility"></a> [v1\_provisioning\_compatibility](#input\_v1\_provisioning\_compatibility) | Save compatibility with v1 provisioner (Non DP/SP). | `bool` | `false` | no |
 | <a name="input_vault_auth_login_path"></a> [vault\_auth\_login\_path](#input\_vault\_auth\_login\_path) | Vault auth backend path | `string` | `"auth/kubernetes-shared/login"` | no |
 | <a name="input_vault_jwt_path"></a> [vault\_jwt\_path](#input\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_vault_kubernetes_backend_path"></a> [vault\_kubernetes\_backend\_path](#input\_vault\_kubernetes\_backend\_path) | Vault Kubernetes backend path | `string` | `"kubernetes/"` | no |
