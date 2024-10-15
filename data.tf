@@ -10,27 +10,9 @@ data "vault_policy_document" "this" {
     capabilities = ["read"]
   }
 
-  ## Access to postgres secrets. Must be removed after db.avalaunch.aval decommission.
+  ## Access to RDS secrets.
   rule {
     path         = "secret/db/${var.environment}/${local.tech_domain_name}/${var.service_name}/*"
-    capabilities = ["read"]
-  }
-
-  ## Acess to minio secrets. Must be removed after minio.avalaunch.aval decommission.
-  rule {
-    path         = "secret/minio/${var.environment}/${var.service_name}"
-    capabilities = ["read"]
-  }
-
-  ## Acess to old kafka secrets(keystores). Must be removed after full migration from old service provisioner.
-  rule {
-    path         = "secret/kafka/${var.environment}/${local.tech_domain_name}/${var.service_name}"
-    capabilities = ["read"]
-  }
-
-  ## Acess to old kafka secrets(keystores). Must be removed after full migration from old service provisioner.
-  rule {
-    path         = "secret/kafka/${var.environment}/${var.service_name}"
     capabilities = ["read"]
   }
 
@@ -112,9 +94,4 @@ data "aws_iam_policy_document" "microfrontend_github_runner_policy" {
 data "vault_generic_secret" "sentry" {
   provider = vault.common
   path     = "secret/domain-provisioning/global/sentry"
-}
-
-data "vault_generic_secret" "getport" {
-  provider = vault.common
-  path     = "secret/domain-provisioning/global/getport"
 }

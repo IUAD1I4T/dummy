@@ -179,18 +179,6 @@ variable "consumer_groups" {
   default     = []
 }
 
-variable "write_topics" {
-  description = "{Temporary} List of topics where created certificate has write access. Must be deleted after deprication old provisioning"
-  type        = list(string)
-  default     = []
-}
-
-variable "read_topics" {
-  description = "{Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning"
-  type        = list(string)
-  default     = []
-}
-
 variable "certificate_validity_in_days" {
   description = "How long certificate will be valid in days."
   type        = number
@@ -313,10 +301,4 @@ variable "country_code" {
   type        = string
   description = "The code of country"
   default     = "ua"
-}
-
-variable "v1_provisioning_compatibility" {
-  type        = bool
-  description = "Save compatibility with v1 provisioner (Non DP/SP)."
-  default     = false
 }

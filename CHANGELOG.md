@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [5.0.0] - 2024-10-09
 ### Changed
 * Provide compatibility to Portable Platform
+* module cleanup (deleted: getport provider, old_kafka resources, minio and old kafka policies in vault)
 
 ## [4.1.0] - 2024-10-01
 ### Delete

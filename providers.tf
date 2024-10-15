@@ -110,8 +110,3 @@ provider "sentry" {
   token    = data.vault_generic_secret.sentry.data["token"]
   base_url = data.vault_generic_secret.sentry.data["base_url"]
 }
-
-provider "port" {
-  client_id = data.vault_generic_secret.getport.data["client_id"]
-  secret    = data.vault_generic_secret.getport.data["secret"]
-}

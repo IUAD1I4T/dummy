@@ -22,11 +22,6 @@ locals {
   ## CI for microfrontends depends on this name, if you change this pattern, please make same changes in CI
   iam_role_name = "${local.truncated_repo_name}-${coalesce(data.github_repository.this.repo_id, "mock_id")}-${var.environment}-${local.iam_role_name_suffix}"
 
-  ## Because "read" and "write" acls needs "describe" we delete duplicated describes acls to prevent deletion issues. 
-  describe_to_topic_mapping = merge(
-    { for topic in var.read_topics : "${topic}-describe" => topic },
-  { for topic in var.write_topics : "${topic}-describe" => topic })
-
   pca_arn = var.certificate_authority_arns_map[var.environment]
 
   shared_rds_db_account_roles = distinct(flatten([
