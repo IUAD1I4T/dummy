@@ -25,7 +25,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
 | <a name="requirement_ldap-groups"></a> [ldap-groups](#requirement\_ldap-groups) | >= 0.8 |
-| <a name="requirement_port"></a> [port](#requirement\_port) | ~> 2.0.0 |
 | <a name="requirement_postgresql"></a> [postgresql](#requirement\_postgresql) | 1.19.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.4 |
 | <a name="requirement_sentry"></a> [sentry](#requirement\_sentry) | >= 0.13.1 |
@@ -60,14 +59,11 @@ A Terraform module for provisioning environment specific resources of a service.
 |------|------|
 | [kafka_acl.cluster_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.cluster_idempotent_write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
-| [kafka_acl.describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.feature_group_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.feature_group_read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_describe](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.group_read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [kafka_acl.kafka_stream](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
-| [kafka_acl.read](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
-| [kafka_acl.write](https://registry.terraform.io/providers/Mongey/kafka/0.5.1/docs/resources/acl) | resource |
 | [postgresql_database.shared_rds_service_db](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/database) | resource |
 | [postgresql_grant.shared_rds_db_grant_all_for_admins](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
 | [postgresql_grant.shared_rds_db_grant_all_for_postgres](https://registry.terraform.io/providers/cyrilgdn/postgresql/1.19.0/docs/resources/grant) | resource |
@@ -94,7 +90,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | [aws_eks_cluster_auth.eks_cluster](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/eks_cluster_auth) | data source |
 | [aws_iam_policy_document.microfrontend_github_runner_policy](https://registry.terraform.io/providers/hashicorp/aws/5.13.1/docs/data-sources/iam_policy_document) | data source |
 | [github_repository.this](https://registry.terraform.io/providers/integrations/github/latest/docs/data-sources/repository) | data source |
-| [vault_generic_secret.getport](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.github_bot](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.kafka](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
 | [vault_generic_secret.ldap](https://registry.terraform.io/providers/hashicorp/vault/latest/docs/data-sources/generic_secret) | data source |
@@ -119,6 +114,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_common_vault_skip_tls_verify"></a> [common\_vault\_skip\_tls\_verify](#input\_common\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
 | <a name="input_common_vault_url"></a> [common\_vault\_url](#input\_common\_vault\_url) | Common Vault URL e.g. - https://vault.common.avalaunch.aval | `string` | n/a | yes |
 | <a name="input_consumer_groups"></a> [consumer\_groups](#input\_consumer\_groups) | List of consumer groups to create | `list(string)` | `[]` | no |
+| <a name="input_country_code"></a> [country\_code](#input\_country\_code) | The code of country | `string` | `"ua"` | no |
 | <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
@@ -141,7 +137,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_microfrontend_kong_s3_bucket_basepath"></a> [microfrontend\_kong\_s3\_bucket\_basepath](#input\_microfrontend\_kong\_s3\_bucket\_basepath) | Base path in s3 buck for microfrontends | `string` | `""` | no |
 | <a name="input_microfrontend_s3_kms_key_arn"></a> [microfrontend\_s3\_kms\_key\_arn](#input\_microfrontend\_s3\_kms\_key\_arn) | Arn of KMS key with which kong s3 encrypted | `string` | `""` | no |
 | <a name="input_private_key_path"></a> [private\_key\_path](#input\_private\_key\_path) | A key that identifies private key in vault secret | `string` | `"client_key_pem"` | no |
-| <a name="input_read_topics"></a> [read\_topics](#input\_read\_topics) | {Temporary} List of topics where created certificate has read access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 | <a name="input_runner_configs"></a> [runner\_configs](#input\_runner\_configs) | Github runners configuration | <pre>object({<br>    memory_request           = optional(string, "512Mi")<br>    memory_limit             = optional(string, "1Gi")<br>    cpu_request              = optional(string, "100m")<br>    dind_memory_request      = optional(string, "3Gi")<br>    dind_memory_limit        = optional(string, "8Gi")<br>    dind_cpu_request         = optional(string, "2")<br>    nodeSelector             = optional(string, "compute")<br>    toleration               = optional(string, "compute")<br>    minReplicas              = optional(string, "0")<br>    maxReplicas              = optional(string, "10")<br>    scaleUpTriggers_duration = optional(string, "5m0s")<br>  })</pre> | `{}` | no |
 | <a name="input_sentry_projects"></a> [sentry\_projects](#input\_sentry\_projects) | Varieble for create sentry projects | <pre>list(object({<br>    name              = string<br>    platform          = string<br>    default_key       = optional(bool, true)<br>    default_rules     = optional(bool, true)<br>    digests_max_delay = optional(number, 1800)<br>    digests_min_delay = optional(number, 300)<br>    resolve_age       = optional(number, 720)<br>  }))</pre> | `[]` | no |
 | <a name="input_service_name"></a> [service\_name](#input\_service\_name) | Application/service name | `string` | n/a | yes |
@@ -156,7 +151,6 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_vault_role_name"></a> [vault\_role\_name](#input\_vault\_role\_name) | Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
 | <a name="input_vault_skip_tls_verify"></a> [vault\_skip\_tls\_verify](#input\_vault\_skip\_tls\_verify) | Skip tls verify | `bool` | `false` | no |
 | <a name="input_vault_url"></a> [vault\_url](#input\_vault\_url) | Vault URL e.g. - https://vault.dev.avalaunch.aval | `string` | n/a | yes |
-| <a name="input_write_topics"></a> [write\_topics](#input\_write\_topics) | {Temporary} List of topics where created certificate has write access. Must be deleted after deprication old provisioning | `list(string)` | `[]` | no |
 
 ## Outputs
 

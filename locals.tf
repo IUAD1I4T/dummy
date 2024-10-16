@@ -1,10 +1,8 @@
 locals {
-  common_name              = "${var.service_name}-${var.environment}"
-  getport_service_name     = "${var.service_name}-${var.tech_domain_name}-${var.environment}"
-  getport_tech_domain_name = "${var.tech_domain_name}-${var.environment}"
-  tech_domain_name         = var.external_service ? "external" : var.tech_domain_name
-  repository_name          = "ua-${var.tech_domain_name}-${var.service_name}"
-  namespace                = "${var.tech_domain_name}-${var.environment}"
+  common_name      = "${var.service_name}-${var.environment}"
+  tech_domain_name = var.external_service ? "external" : var.tech_domain_name
+  repository_name  = "${var.country_code}-${var.tech_domain_name}-${var.service_name}"
+  namespace        = "${var.tech_domain_name}-${var.environment}"
 
   ## This part depends on service-global tf module, any changes should be made in both modules together.
   iam_role_name_suffix      = "runner"
@@ -23,11 +21,6 @@ locals {
 
   ## CI for microfrontends depends on this name, if you change this pattern, please make same changes in CI
   iam_role_name = "${local.truncated_repo_name}-${coalesce(data.github_repository.this.repo_id, "mock_id")}-${var.environment}-${local.iam_role_name_suffix}"
-
-  ## Because "read" and "write" acls needs "describe" we delete duplicated describes acls to prevent deletion issues. 
-  describe_to_topic_mapping = merge(
-    { for topic in var.read_topics : "${topic}-describe" => topic },
-  { for topic in var.write_topics : "${topic}-describe" => topic })
 
   pca_arn = var.certificate_authority_arns_map[var.environment]
 
