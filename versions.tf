@@ -1,5 +1,5 @@
 terraform {
-  required_version = "~> 1.3"
+  required_version = ">= 1.3"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
@@ -35,7 +35,7 @@ terraform {
     }
     github = {
       source  = "integrations/github"
-      version = "~> 5.11"
+      version = "~> 6.0"
     }
     sentry = {
       source  = "jianyuan/sentry"
