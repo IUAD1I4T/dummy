@@ -1,6 +1,6 @@
 module "kafka_certificate" {
   #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
-  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.3.3"
+  source = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git?ref=v1.4.0"
   count  = var.kafka_create_certificate ? 1 : 0
 
   ## Service or user name.
@@ -14,7 +14,7 @@ module "kafka_certificate" {
 
 module "kafka_topic" {
   #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
-  source   = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git?ref=v1.1.0"
+  source   = "git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git?ref=v2.1.0"
   for_each = var.kafka_topics
 
   ## Topic name

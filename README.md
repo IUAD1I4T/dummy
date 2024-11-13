@@ -18,9 +18,9 @@ A Terraform module for provisioning environment specific resources of a service.
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.3 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.3 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | 5.13.1 |
-| <a name="requirement_github"></a> [github](#requirement\_github) | ~> 5.11 |
+| <a name="requirement_github"></a> [github](#requirement\_github) | ~> 6.0 |
 | <a name="requirement_kafka"></a> [kafka](#requirement\_kafka) | 0.5.1 |
 | <a name="requirement_kubernetes"></a> [kubernetes](#requirement\_kubernetes) | ~> 2.23.0 |
 | <a name="requirement_ldap"></a> [ldap](#requirement\_ldap) | 0.5.4 |
@@ -35,7 +35,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Version |
 |------|---------|
 | <a name="provider_aws"></a> [aws](#provider\_aws) | 5.13.1 |
-| <a name="provider_github"></a> [github](#provider\_github) | ~> 5.11 |
+| <a name="provider_github"></a> [github](#provider\_github) | ~> 6.0 |
 | <a name="provider_kafka"></a> [kafka](#provider\_kafka) | 0.5.1 |
 | <a name="provider_postgresql"></a> [postgresql](#provider\_postgresql) | 1.19.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.4 |
@@ -47,11 +47,11 @@ A Terraform module for provisioning environment specific resources of a service.
 | Name | Source | Version |
 |------|--------|---------|
 | <a name="module_iam"></a> [iam](#module\_iam) | git::https://code.rbi.tech/raiffeisen/ua-tf-aws-iam.git//modules/assumable_role//. | v5.4.1 |
-| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.3.3 |
-| <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v1.1.0 |
-| <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v2.2.0 |
-| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.2.4 |
-| <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.2.2 |
+| <a name="module_kafka_certificate"></a> [kafka\_certificate](#module\_kafka\_certificate) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-certificates.git | v1.4.0 |
+| <a name="module_kafka_topic"></a> [kafka\_topic](#module\_kafka\_topic) | git::https://code.rbi.tech/raiffeisen/ua-tf-kafka-topics.git | v2.1.0 |
+| <a name="module_runners"></a> [runners](#module\_runners) | git::https://code.rbi.tech/raiffeisen/ua-tf-k8s-cloudops-gh-runners | v3.4.0 |
+| <a name="module_sentry"></a> [sentry](#module\_sentry) | git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git | v1.3.0 |
+| <a name="module_vault_secret_engine"></a> [vault\_secret\_engine](#module\_vault\_secret\_engine) | git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git// | v1.3.0 |
 
 ## Resources
 
