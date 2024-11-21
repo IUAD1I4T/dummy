@@ -27,7 +27,7 @@ terraform {
     }
     kafka = {
       source  = "Mongey/kafka"
-      version = "0.5.1"
+      version = "~> 0.8.1"
     }
     postgresql = {
       source  = "cyrilgdn/postgresql"
