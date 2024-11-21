@@ -107,3 +107,27 @@ resource "kafka_acl" "feature_group_describe" {
   acl_operation                = "Describe"
   acl_permission_type          = "Allow"
 }
+
+resource "kafka_acl" "prefixed_group_describe" {
+  for_each = toset(var.prefixed_consumer_groups)
+
+  resource_name                = "${each.value}-"
+  resource_pattern_type_filter = "Prefixed"
+  resource_type                = "Group"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "Describe"
+  acl_permission_type          = "Allow"
+}
+
+resource "kafka_acl" "prefixed_group_read" {
+  for_each = toset(var.prefixed_consumer_groups)
+
+  resource_name                = "${each.value}-"
+  resource_pattern_type_filter = "Prefixed"
+  resource_type                = "Group"
+  acl_principal                = "User:CN=${local.common_name}"
+  acl_host                     = "*"
+  acl_operation                = "Read"
+  acl_permission_type          = "Allow"
+}

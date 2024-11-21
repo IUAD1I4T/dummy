@@ -179,6 +179,12 @@ variable "consumer_groups" {
   default     = []
 }
 
+variable "prefixed_consumer_groups" {
+  description = "List of prefixed consumer groups to create"
+  type        = list(string)
+  default     = []
+}
+
 variable "certificate_validity_in_days" {
   description = "How long certificate will be valid in days."
   type        = number
