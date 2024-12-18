@@ -308,3 +308,9 @@ variable "country_code" {
   description = "The code of country"
   default     = "ua"
 }
+
+variable "sentry_enabled" {
+  type        = bool
+  description = "Whether sentry is enabled"
+  default     = true
+}

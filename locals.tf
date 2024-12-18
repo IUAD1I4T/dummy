@@ -37,5 +37,5 @@ locals {
   ## e.g. - var.is_lambda || var.is_api_gateway || var.etc
   runner_iam_role_create = var.is_microfrontend
 
-  shared_rds_endpoint = data.vault_generic_secret.shared_rds.data["host"]
+  shared_rds_endpoint = try(data.vault_generic_secret.shared_rds[0].data["host"], "")
 }

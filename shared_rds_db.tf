@@ -168,10 +168,10 @@ module "vault_secret_engine" {
   #checkov:skip=CKV_TF_1:Ensure Terraform module sources use a commit hash
   source = "git::https://code.rbi.tech/raiffeisen/ua-tf-vault-pg-secret-engine.git//?ref=v1.3.0"
 
-  db_host = data.vault_generic_secret.shared_rds.data["host"]
+  db_host = try(data.vault_generic_secret.shared_rds[0].data["host"])
   db_port = 5432
-  db_user = data.vault_generic_secret.shared_rds.data["username"]
-  db_pass = data.vault_generic_secret.shared_rds.data["password"]
+  db_user = try(data.vault_generic_secret.shared_rds[0].data["username"], "")
+  db_pass = try(data.vault_generic_secret.shared_rds[0].data["password"], "")
   db_name = postgresql_database.shared_rds_service_db[0].name
 
   ## Path where database mount located

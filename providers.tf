@@ -96,17 +96,17 @@ provider "kubernetes" {
 }
 
 provider "postgresql" {
-  host            = data.vault_generic_secret.shared_rds.data["host"]
+  host            = try(data.vault_generic_secret.shared_rds[0].data["host"], "")
   port            = 5432
   database        = "postgres"
-  username        = data.vault_generic_secret.shared_rds.data["username"]
-  password        = data.vault_generic_secret.shared_rds.data["password"]
+  username        = try(data.vault_generic_secret.shared_rds[0].data["username"], "")
+  password        = try(data.vault_generic_secret.shared_rds[0].data["password"], "")
   sslmode         = "require"
   connect_timeout = 15
   superuser       = "false"
 }
 
 provider "sentry" {
-  token    = data.vault_generic_secret.sentry.data["token"]
-  base_url = data.vault_generic_secret.sentry.data["base_url"]
+  token    = try(data.vault_generic_secret.sentry.data["token"], "")
+  base_url = try(data.vault_generic_secret.sentry.data["base_url"], "")
 }

@@ -43,7 +43,10 @@ data "aws_eks_cluster_auth" "eks_cluster" {
 
 data "vault_generic_secret" "shared_rds" {
   provider = vault.common
-  path     = "secret/domain-provisioning/${var.environment}/shared-rds/${var.business_domain_name}"
+
+  count = var.shared_rds_db_create ? 1 : 0
+
+  path = "secret/domain-provisioning/${var.environment}/shared-rds/${var.business_domain_name}"
 }
 
 data "aws_iam_policy_document" "microfrontend_github_runner_policy" {
@@ -93,5 +96,8 @@ data "aws_iam_policy_document" "microfrontend_github_runner_policy" {
 
 data "vault_generic_secret" "sentry" {
   provider = vault.common
-  path     = "secret/domain-provisioning/global/sentry"
+
+  count = var.sentry_enabled ? 1 : 0
+
+  path = "secret/domain-provisioning/global/sentry"
 }
