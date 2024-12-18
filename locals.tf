@@ -4,6 +4,14 @@ locals {
   repository_name  = "${var.country_code}-${var.tech_domain_name}-${var.service_name}"
   namespace        = "${var.tech_domain_name}-${var.environment}"
 
+  ### Define infrastructure envirinment. Once dev/uat are divided, infra_environment must be removed
+  infra_environment = (
+    var.environment == "dev" ? "dev" :
+    var.environment == "uat" ? "dev" :
+    var.environment == "prod" ? "prod" :
+    null
+  )
+
   ## This part depends on service-global tf module, any changes should be made in both modules together.
   iam_role_name_suffix      = "runner"
   iam_role_name_limit       = 63

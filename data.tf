@@ -25,7 +25,7 @@ data "vault_policy_document" "this" {
 
 data "vault_generic_secret" "kafka" {
   provider = vault.common
-  path     = "secret/domain-provisioning/${var.environment}/kafka"
+  path     = "secret/domain-provisioning/${local.infra_environment}/kafka"
 }
 
 data "vault_generic_secret" "ldap" {
