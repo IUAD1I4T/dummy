@@ -107,6 +107,6 @@ provider "postgresql" {
 }
 
 provider "sentry" {
-  token    = try(data.vault_generic_secret.sentry.data["token"], "")
-  base_url = try(data.vault_generic_secret.sentry.data["base_url"], "")
+  token    = try(data.vault_generic_secret.sentry[0].data["token"], "")
+  base_url = try(data.vault_generic_secret.sentry[0].data["base_url"], "")
 }
