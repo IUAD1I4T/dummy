@@ -1,5 +1,5 @@
 module "sentry" {
-  source             = "git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git?ref=v1.3.0"
+  source             = "git::https://code.rbi.tech/raiffeisen/ua-tf-sentry.git?ref=v1.3.1"
   environment        = var.environment
   domain             = "${var.business_domain_name}-domain"
   tech_domain        = var.tech_domain_name
