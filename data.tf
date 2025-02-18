@@ -65,7 +65,8 @@ data "aws_iam_policy_document" "microfrontend_github_runner_policy" {
       "s3:ListMultipartUploadParts"
     ]
     resources = [
-      "${var.microfrontend_kong_s3_bucket_arn}/${var.microfrontend_kong_s3_bucket_basepath}/${var.business_domain_name}/${var.tech_domain_name}/${var.service_name}/*"
+      "${var.microfrontend_kong_s3_bucket_arn}/${var.microfrontend_kong_s3_bucket_basepath}/${var.business_domain_name}/${var.tech_domain_name}/${var.service_name}/*",
+      "${var.microfrontend_kong_s3_bucket_arn}/internal-mf/${var.service_name}/*"
     ]
   }
 
