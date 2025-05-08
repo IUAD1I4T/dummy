@@ -10,6 +10,16 @@ data "vault_policy_document" "this" {
     capabilities = ["read"]
   }
 
+  ## Access to identity provider secrets
+  rule {
+    path         = "/secrets/idp/${var.environment}/external/tech_domains/${local.tech_domain_name}/*"
+    capabilities = ["read"]
+  }
+  rule {
+    path         = "/secrets/idp/${var.environment}/internal/tech_domains/${local.tech_domain_name}/*"
+    capabilities = ["read"]
+  }
+
   ## Access to RDS secrets.
   rule {
     path         = "secret/db/${var.environment}/${local.tech_domain_name}/${var.service_name}/*"
