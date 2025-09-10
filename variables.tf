@@ -25,10 +25,15 @@ variable "business_domain_name" {
   type        = string
 }
 
-variable "github_organization" {
+variable "github_org" {
   description = "GitHub organization name"
   type        = string
   default     = "raiffeisen"
+}
+
+variable "github_url" {
+  type        = string
+  description = "(Required) Github URL e.g. - https://code.rbi.tech"
 }
 
 variable "external_service" {
@@ -118,6 +123,24 @@ variable "runner_configs" {
   })
   description = "Github runners configuration"
   default     = {}
+}
+
+variable "use_service_account" {
+  type        = bool
+  description = "Whether a runner should have service account attached"
+  default     = false
+}
+
+variable "common_account_id" {
+  type        = string
+  description = "Account ID where GH runners are created"
+  default     = "597232034831"
+}
+
+variable "cicd_role_enabled" {
+  type        = bool
+  description = "If set to true runner has ua-tf-aws-cicd-role SA attached to the pod"
+  default     = false
 }
 
 #############################################################

@@ -110,7 +110,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_certificate_path"></a> [certificate\_path](#input\_certificate\_path) | A key that identifies certificate in vault secret | `string` | `"client_cert_pem"` | no |
 | <a name="input_certificate_validity_in_days"></a> [certificate\_validity\_in\_days](#input\_certificate\_validity\_in\_days) | How long certificate will be valid in days. | `number` | `395` | no |
 | <a name="input_cicd_role_enabled"></a> [cicd\_role\_enabled](#input\_cicd\_role\_enabled) | If set to true runner has ua-tf-aws-cicd-role SA attached to the pod | `bool` | `false` | no |
-| <a name="input_common_account_id"></a> [common\_account\_id](#input\_common\_account\_id) | Account ID where GH runners are created | `string` | `"136812256255"` | no |
+| <a name="input_common_account_id"></a> [common\_account\_id](#input\_common\_account\_id) | Account ID where GH runners are created | `string` | `"597232034831"` | no |
 | <a name="input_common_vault_auth_login_path"></a> [common\_vault\_auth\_login\_path](#input\_common\_vault\_auth\_login\_path) | Common Vault auth backend path | `string` | `"auth/kubernetes/login"` | no |
 | <a name="input_common_vault_jwt_path"></a> [common\_vault\_jwt\_path](#input\_common\_vault\_jwt\_path) | Path where file with jwt token stored | `string` | `"/var/run/secrets/kubernetes.io/serviceaccount/token"` | no |
 | <a name="input_common_vault_role_name"></a> [common\_vault\_role\_name](#input\_common\_vault\_role\_name) | Common Vault role name which will used for auth | `string` | `"domain-provisioning-gh-runner"` | no |
@@ -121,8 +121,7 @@ A Terraform module for provisioning environment specific resources of a service.
 | <a name="input_eks_cluster_name"></a> [eks\_cluster\_name](#input\_eks\_cluster\_name) | Kubernetes cluster name to get configuration credentials for kubernetes provider | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | Environment | `string` | n/a | yes |
 | <a name="input_external_service"></a> [external\_service](#input\_external\_service) | Is service outside of AVALaunch | `bool` | `false` | no |
-| <a name="input_github_org"></a> [github\_org](#input\_github\_org) | (Required) Github ORG name e.g. - raiffeisen | `string` | n/a | yes |
-| <a name="input_github_organization"></a> [github\_organization](#input\_github\_organization) | GitHub organization name | `string` | `"raiffeisen"` | no |
+| <a name="input_github_org"></a> [github\_org](#input\_github\_org) | GitHub organization name | `string` | `"raiffeisen"` | no |
 | <a name="input_github_url"></a> [github\_url](#input\_github\_url) | (Required) Github URL e.g. - https://code.rbi.tech | `string` | n/a | yes |
 | <a name="input_is_lambda"></a> [is\_lambda](#input\_is\_lambda) | Is this Lambda service | `bool` | `false` | no |
 | <a name="input_is_microfrontend"></a> [is\_microfrontend](#input\_is\_microfrontend) | Is this a microfrontend? | `bool` | `false` | no |

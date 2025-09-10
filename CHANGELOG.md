@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.5.0] - 2025-09-09
+### Updated
+* Renamed variable from github_organization to github_org
+* Updated github_runner.tf file by moving variable, data, and provider to proper files 
+* Updated the default value of the variable `common_account_id`
+
 ## [5.4.1] - 2025-09-08
 ### Updated
 * Pass github_organization variable to module runners

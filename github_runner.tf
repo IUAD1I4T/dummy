@@ -14,52 +14,5 @@ module "runners" {
   is_system_tests                = var.is_system_tests
   environment                    = var.environment
   metrics_type                   = var.metrics_type
-  github_organization            = var.github_organization
-}
-
-variable "use_service_account" {
-  type        = bool
-  description = "Whether a runner should have service account attached"
-  default     = false
-}
-
-variable "common_account_id" {
-  type        = string
-  description = "Account ID where GH runners are created"
-  default     = "136812256255"
-}
-
-variable "cicd_role_enabled" {
-  type        = bool
-  description = "If set to true runner has ua-tf-aws-cicd-role SA attached to the pod"
-  default     = false
-}
-
-provider "github" {
-  # It is strongly recommended to configure this provider through the
-  # environment variables, so that each user can have
-  # separate credentials set in the environment.
-  #
-  ### GITHUB_TOKEN - A GitHub OAuth/Personal Access Token
-  base_url = var.github_url
-  owner    = var.github_org
-  token    = data.vault_generic_secret.github_bot.data["token"]
-}
-variable "github_url" {
-  type        = string
-  description = "(Required) Github URL e.g. - https://code.rbi.tech"
-}
-
-variable "github_org" {
-  type        = string
-  description = "(Required) Github ORG name e.g. - raiffeisen"
-}
-
-data "vault_generic_secret" "github_bot" {
-  provider = vault.common
-  path     = "secret/domain-provisioning/global/github-bot"
-}
-
-data "github_repository" "this" {
-  full_name = "${var.github_organization}/${local.repository_name}"
+  github_organization            = var.github_org
 }

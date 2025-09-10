@@ -110,3 +110,14 @@ provider "sentry" {
   token    = try(data.vault_generic_secret.sentry[0].data["token"], "")
   base_url = try(data.vault_generic_secret.sentry[0].data["base_url"], "")
 }
+
+provider "github" {
+  # It is strongly recommended to configure this provider through the
+  # environment variables, so that each user can have
+  # separate credentials set in the environment.
+  #
+  ### GITHUB_TOKEN - A GitHub OAuth/Personal Access Token
+  base_url = var.github_url
+  owner    = var.github_org
+  token    = data.vault_generic_secret.github_bot.data["token"]
+}

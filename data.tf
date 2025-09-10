@@ -112,3 +112,12 @@ data "vault_generic_secret" "sentry" {
 
   path = "secret/domain-provisioning/global/sentry"
 }
+
+data "vault_generic_secret" "github_bot" {
+  provider = vault.common
+  path     = "secret/domain-provisioning/global/github-bot"
+}
+
+data "github_repository" "this" {
+  full_name = "${var.github_org}/${local.repository_name}"
+}
